@@ -173,6 +173,11 @@ packages:
   - { name: noctalia, brew: false }
   - { name: swayimg, brew: false }
   - { name: mpv, brew: false }
+  # video wallpaper (noctalia/mpvpaper plugin): ffmpeg grabs the still
+  # noctalia takes its colors from, socat follows slideshows
+  - { name: mpvpaper, aur: mpvpaper, brew: false }
+  - { name: ffmpeg, brew: false }
+  - { name: socat, brew: false }
   - { name: libnotify, brew: false }
   - { name: capitaine-cursors, brew: false }
   - { name: tela-circle-icon-theme, aur: tela-circle-icon-theme-black-git, brew: false }

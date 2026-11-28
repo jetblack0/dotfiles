@@ -226,6 +226,13 @@ function render()
 		end)
 	end)
 
+	-- Opens the video wallpaper picker (noctalia/mpvpaper) in place of this
+	-- dropdown.
+	tiles[#tiles + 1] = tile("wallpaper", "movie", "Wallpaper", false, function()
+		panel.close()
+		noctalia.runAsync({ "noctalia", "msg", "panel-toggle", "noctalia/mpvpaper:picker" })
+	end)
+
 	-- The trackpad tile only on machines that have one (state "none").
 	local trackpad = readState("trackpad", "none")
 	if trackpad ~= "none" then

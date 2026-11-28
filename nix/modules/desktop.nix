@@ -223,6 +223,12 @@ in
       description = "Screen recording directory; empty means the recorder plugin's ~/Videos/Recordings.";
     };
 
+    videoWallpaperDirectory = lib.mkOption {
+      type = lib.types.str;
+      default = "~/assets/media/vids/wallpaper";
+      description = "Directory the video wallpaper picker (noctalia/mpvpaper) lists videos from.";
+    };
+
     xwaylandDpi = lib.mkOption {
       type = lib.types.nullOr lib.types.int;
       default = null;
@@ -357,6 +363,11 @@ in
       cava
       pkgs-unstable.swayimg
       mpv
+      # video wallpaper (noctalia/mpvpaper plugin): ffmpeg grabs the still
+      # noctalia takes its colors from, socat follows slideshows
+      mpvpaper
+      ffmpeg
+      socat
 
       # sing-box fake-ip ranges count as public, not local network
       (chromium.override {
@@ -491,6 +502,9 @@ in
 
             [plugin_settings."noctalia/screen_recorder"]
             directory = "${cfg.recordingDirectory}"
+
+            [plugin_settings."noctalia/mpvpaper"]
+            video_directory = "${cfg.videoWallpaperDirectory}"
           '' + loginBoxToml + lockClockToml + mediaToml;
 
           # default applications and terminal

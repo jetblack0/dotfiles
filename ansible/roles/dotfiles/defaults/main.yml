@@ -58,3 +58,5 @@ screenshot_directory: ""
 # Where screen recordings go. Empty means the recorder plugin's default,
 # ~/Videos/Recordings.
 recording_directory: ""
+# Where the video wallpaper picker (noctalia/mpvpaper) looks for videos.
+video_wallpaper_directory: "~/assets/media/vids/wallpaper"

@@ -13,6 +13,10 @@ directory = "{{ screenshot_directory }}"
 [plugin_settings."noctalia/screen_recorder"]
 directory = "{{ recording_directory }}"
 
+# Where the video wallpaper picker looks for videos.
+[plugin_settings."noctalia/mpvpaper"]
+video_directory = "{{ video_wallpaper_directory }}"
+
 # Lock screen login box
 # ---------------------------------------------
 {% for monitor in monitors | default([]) if monitor.output | default('') %}
