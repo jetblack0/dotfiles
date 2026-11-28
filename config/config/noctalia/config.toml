@@ -68,10 +68,13 @@ order = [ "main" ]
 
 # Hooks
 # ---------------------------------------------
-# the video wallpaper stays frozen behind the lock screen.
+# the video wallpaper stays frozen behind the lock screen, and stops when a
+# static wallpaper is picked. The plugin's own stills (under its cache dir)
+# fire wallpaper_changed too, so they are skipped.
 [hooks]
 session_locked = [ "noctalia msg plugin noctalia/mpvpaper:service all pause" ]
 session_unlocked = [ "noctalia msg plugin noctalia/mpvpaper:service all resume" ]
+wallpaper_changed = [ 'case "$NOCTALIA_WALLPAPER_PATH" in */noctalia/mpvpaper/*) ;; *) noctalia msg plugin noctalia/mpvpaper:service all clear-all ;; esac' ]
 
 
 # Idle
@@ -150,6 +153,11 @@ enabled = [ "damian-ds7/battery-threshold", "jetblack0/hidden", "jetblack0/quick
 
 [plugin_settings."noctalia/screen_recorder"]
 hide_inactive = true
+
+# Off: on stop it sets a frame of the video as the wallpaper a moment later,
+# which would replace a static wallpaper just picked (hooks.wallpaper_changed).
+[plugin_settings."noctalia/mpvpaper"]
+extract_last_frame = false
 
 
 # Shell

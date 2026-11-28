@@ -115,8 +115,12 @@ hl.bind(mainMod .. " + SHIFT + S",
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/screenshot.sh edit"), d("edit a region screenshot", nograb))
 
 -- wallpapers
-hl.bind(mainMod .. " + minus", hl.dsp.exec_cmd("noctalia msg wallpaper-random"), d("random wallpaper", nograb))
+hl.bind(mainMod .. " + minus",
+	hl.dsp.exec_cmd("noctalia msg plugin noctalia/mpvpaper:service all clear-all && noctalia msg wallpaper-random"),
+	d("random wallpaper", nograb))
 hl.bind(mainMod .. " + equal", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"), d("wallpaper picker", nograb))
+hl.bind(mainMod .. " + SHIFT + equal", hl.dsp.exec_cmd("noctalia msg panel-toggle noctalia/mpvpaper:picker"),
+	d("video wallpaper picker", nograb))
 
 -- pass: the launcher's /pass dmenu entry lists the store, selection copies
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg panel-open launcher \"/pass \""), d("password store", nograb))
