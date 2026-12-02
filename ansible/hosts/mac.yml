@@ -8,3 +8,8 @@
 # Second home
 # ---------------------------------------------
 data_require_mount: false
+
+
+# Browser
+# ---------------------------------------------
+firefox_enable: true
