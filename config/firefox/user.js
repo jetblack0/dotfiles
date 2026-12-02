@@ -24,6 +24,13 @@ user_pref("signon.rememberSignons", false);
 // No shortcut tiles in the new tab popup.
 user_pref("browser.newtabpage.activity-stream.feeds.system.topsites", false);
 
+// New tab and home page: the search bar alone.
+user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+user_pref("browser.newtabpage.activity-stream.showWeather", false);
+user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
+user_pref("browser.newtabpage.activity-stream.logowordmark.alwaysVisible", false);
+
 // Rosé Pine (fan-made, AMO); installed by policies.json.
 user_pref("extensions.activeThemeID", "{6bbdb3f9-6bd5-4385-9087-e293ec8d21a4}");
 
