@@ -1,4 +1,6 @@
 ---
+zen_enable: true
+
 zen_src: "{{ playbook_dir | dirname }}/config/zen"
 
 # Where zen may keep its profile registry, in lookup order: modern zen is

@@ -12,4 +12,4 @@
       tags: winebox
       when: ansible_facts['os_family'] == 'Archlinux' and 'wine' not in packages_exclude
     - { role: dotfiles, tags: dotfiles }
-    - { role: zen, tags: zen }
+    - { role: zen, tags: zen, when: zen_enable | bool }
