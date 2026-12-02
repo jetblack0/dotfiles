@@ -160,6 +160,7 @@ packages:
   # the terminal from ~/.config/xdg-terminals.list
   - { name: xdg-terminal-exec, brew: false }
   - { name: zen-browser, aur: zen-browser-bin, cask: zen }
+  - { name: firefox, pacman: false, cask: firefox }
   - { name: chromium, brew: false }
   - { name: transmission-gtk, cask: transmission }
   - { name: localsend, aur: localsend-bin, cask: localsend }

@@ -13,3 +13,6 @@
       when: ansible_facts['os_family'] == 'Archlinux' and 'wine' not in packages_exclude
     - { role: dotfiles, tags: dotfiles }
     - { role: zen, tags: zen, when: zen_enable | bool }
+    - role: firefox
+      tags: firefox
+      when: ansible_facts['os_family'] == 'Darwin' and firefox_enable | bool

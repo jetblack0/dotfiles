@@ -1,0 +1,65 @@
+---
+- name: Fail on unsupported platforms
+  ansible.builtin.fail:
+    msg: >-
+      Unsupported platform '{{ ansible_facts['os_family'] }}':
+      the firefox setup only targets macOS.
+  when: ansible_facts['os_family'] != 'Darwin'
+
+- name: Check whether firefox has a profile
+  ansible.builtin.command:
+    argv: "{{ firefox_resolver }}"
+  register: firefox_probe
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+# Same trap as zen: never -CreateProfile, let firefox lay out its own.
+- name: Let firefox create its profile
+  ansible.builtin.command:
+    argv:
+      - "{{ firefox_bin }}"
+      - --headless
+      - --screenshot
+      - "{{ firefox_warmup_shot }}"
+      - about:blank
+  environment:
+    MOZ_HEADLESS: "1"
+  when: firefox_probe.rc != 0
+
+- name: Remove the warm-up screenshot
+  ansible.builtin.file:
+    path: "{{ firefox_warmup_shot }}"
+    state: absent
+  when: firefox_probe.rc != 0
+
+- name: Resolve the profile firefox uses
+  ansible.builtin.command:
+    argv: "{{ firefox_resolver }}"
+  register: firefox_resolved
+  changed_when: false
+  check_mode: false
+  failed_when: firefox_resolved.rc != 0
+
+- name: Install the firefox settings
+  ansible.builtin.copy:
+    src: "{{ firefox_src }}/user.js"
+    dest: "{{ firefox_resolved.stdout }}/user.js"
+    mode: "0644"
+    remote_src: true
+
+- name: Ensure the distribution directory exists
+  ansible.builtin.file:
+    path: "{{ firefox_policies_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Install the extension policies
+  ansible.builtin.copy:
+    content: >-
+      {{ lookup('file', firefox_policies_base) | from_json
+         | combine(lookup('file', firefox_src ~ '/policies.json') | from_json,
+                   recursive=true)
+         | to_nice_json(indent=2) }}
+    dest: "{{ firefox_policies_dir }}/policies.json"
+    mode: "0644"

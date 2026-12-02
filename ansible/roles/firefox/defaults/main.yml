@@ -1,0 +1,24 @@
+---
+# Off unless a host turns it on.
+firefox_enable: false
+
+firefox_src: "{{ playbook_dir | dirname }}/config/firefox"
+
+# Laid over zen's policies, so both browsers share extensions and search
+# engines.
+firefox_policies_base: "{{ playbook_dir | dirname }}/config/zen/policies.json"
+
+firefox_root: "{{ ansible_facts['user_dir'] }}/Library/Application Support/Firefox"
+firefox_bin: /Applications/Firefox.app/Contents/MacOS/firefox
+
+# Same profiles.ini anatomy as zen.
+firefox_resolver:
+  - "{{ ansible_facts['python']['executable'] }}"
+  - "{{ playbook_dir }}/roles/zen/files/resolve_profile.py"
+  - "{{ firefox_root }}"
+
+# Throwaway target for the first-run launch, removed right after.
+firefox_warmup_shot: /tmp/firefox-warmup.png
+
+# policies.json lives with the installation; app updates wipe it.
+firefox_policies_dir: /Applications/Firefox.app/Contents/Resources/distribution
