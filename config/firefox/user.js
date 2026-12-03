@@ -7,11 +7,13 @@ user_pref("browser.tabs.insertAfterCurrent", true);
 // Hand .onion names to DNS instead of rejecting them.
 user_pref("network.dns.blockDotOnion", false);
 
-// History: keep none, and clear history and form data when Firefox closes.
-// Cookies and cache stay, so logins survive a restart.
+// History: keep none, and clear form data when Firefox closes. Cookies and
+// cache stay, so logins survive a restart. Clearing history on close would
+// also wipe the saved session, pinned tabs included.
 user_pref("places.history.enabled", false);
 user_pref("privacy.sanitize.sanitizeOnShutdown", true);
 user_pref("privacy.clearOnShutdown_v2.formdata", true);
+user_pref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", false);
 user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
 user_pref("privacy.clearOnShutdown_v2.cache", false);
 
