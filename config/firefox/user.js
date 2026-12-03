@@ -7,6 +7,9 @@ user_pref("browser.tabs.insertAfterCurrent", true);
 // Hand .onion names to DNS instead of rejecting them.
 user_pref("network.dns.blockDotOnion", false);
 
+// Reopen the last session's windows and tabs at start.
+user_pref("browser.startup.page", 3);
+
 // History: keep none, and clear form data when Firefox closes. Cookies and
 // cache stay, so logins survive a restart. Clearing history on close would
 // also wipe the saved session, pinned tabs included.
