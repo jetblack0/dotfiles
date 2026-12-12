@@ -36,8 +36,8 @@ user_pref("browser.newtabpage.activity-stream.showWeather", false);
 user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
 user_pref("browser.newtabpage.activity-stream.logowordmark.alwaysVisible", false);
 
-// Rosé Pine (fan-made, AMO); installed by policies.json.
-user_pref("extensions.activeThemeID", "{6bbdb3f9-6bd5-4385-9087-e293ec8d21a4}");
+// Catppuccin (fan-made, AMO); installed by policies.json.
+user_pref("extensions.activeThemeID", "{f5525f34-4102-4f6e-8478-3cf23cfeff7a}");
 
 // Bookmarks toolbar: never shown.
 user_pref("browser.toolbars.bookmarks.visibility", "never");

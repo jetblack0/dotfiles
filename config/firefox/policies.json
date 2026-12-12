@@ -9,9 +9,9 @@
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi"
       },
-      "{6bbdb3f9-6bd5-4385-9087-e293ec8d21a4}": {
+      "{f5525f34-4102-4f6e-8478-3cf23cfeff7a}": {
         "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/rose-pine/latest.xpi"
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/catppuccin/latest.xpi"
       }
     }
   }
