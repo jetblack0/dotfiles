@@ -35,6 +35,6 @@ entry = "widget.luau"
 id = "info"
 entry = "panel.luau"
 width = 440
-height = 520
+height = 475
 placement = "attached"
 open_near_click = true
