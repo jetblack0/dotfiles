@@ -155,6 +155,7 @@ bindkey -s '^v' '^unvim .\n'
 bindkey -s '^o' '^uzicd\n'
 bindkey -s '^e' '^ufzfed\n'
 bindkey -s '^n' '^uimages &\n'
+bindkey -s '^b' '^ucl\n'
 
 
 # Aliases
@@ -256,6 +257,16 @@ tree() {
 		shift
 	fi
 	eza -T -L "$depth" "$@"
+}
+
+# Claude with the browser; the Sheets credential only where the file exists.
+cl() {
+	local cred="$HOME/.local/share/google/google-sheet-claude.json"
+	if [[ -r $cred ]]; then
+		GOOGLE_APPLICATION_CREDENTIALS=$cred claude --chrome "$@"
+	else
+		claude --chrome "$@"
+	fi
 }
 
 # Open yazi, and stay in whatever directory it was left in.
