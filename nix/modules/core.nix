@@ -229,6 +229,7 @@ in
       # networking
       dig
       mtr
+      sshpass
       swaks
       tcpdump
       (commandsFrom inetutils [ "telnet" ])
