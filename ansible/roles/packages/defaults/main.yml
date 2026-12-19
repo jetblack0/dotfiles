@@ -140,6 +140,7 @@ packages:
   # networking
   - { name: bind, brew: false }
   - { name: mtr }
+  - { name: sshpass }
   - { name: swaks }
   - { name: tcpdump, brew: false }
   - { name: inetutils, brew: telnet } # telnet
