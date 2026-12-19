@@ -224,6 +224,7 @@ in
       # databases
       (commandsFrom postgresql [ "psql" ])
       mariadb.client # mysql: talks to mysql 8 servers too
+      (commandsFrom redis [ "redis-cli" ])
 
       # networking
       dig
