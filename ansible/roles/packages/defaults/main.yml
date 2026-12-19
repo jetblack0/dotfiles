@@ -123,6 +123,7 @@ packages:
   # database clients. brew's are keg-only; .zshrc puts them on PATH
   - { name: postgresql-libs, brew: libpq } # psql
   - { name: mariadb-clients, brew: mysql-client } # mysql
+  - { name: redis, pacman: valkey } # redis-cli; neither has a client-only package
 
   # virtualization
   - { name: qemu-desktop, brew: false }
