@@ -98,6 +98,10 @@ next_agent     = "alt+shift+j"
 previous_agent = "alt+shift+k"
 goto           = "prefix+f"                       # picker of every agent and pane
 
+# workspaces. kitty's tab keys (alt+h / alt+l) with shift; prefix+w walks the list
+previous_workspace = "alt+shift+h"
+next_workspace     = "alt+shift+l"
+
 # herdr itself. prefix+q (quit) is a popup further down
 detach        = "prefix+d"
 reload_config = "prefix+shift+r"
