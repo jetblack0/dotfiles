@@ -149,6 +149,7 @@ packages:
 
   # ai
   - { name: claude-code, aur: claude-code, cask: claude-code@latest }
+  - { name: openai-codex, cask: codex } # the cli; brew's codex-app is the desktop app
   - { name: ollama }
   - { name: opencode, tap: anomalyco/tap }
 
