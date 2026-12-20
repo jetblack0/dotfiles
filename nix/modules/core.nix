@@ -151,6 +151,7 @@ in
       '')
       ripgrep
       tmux
+      pkgs-unstable.herdr # not in 26.05
       yazi
       zoxide
 
@@ -347,6 +348,7 @@ in
             "fastfetch"
             "git"
             "glow"
+            "herdr"
             "lazygit"
             "newsboat"
             "opencode"
