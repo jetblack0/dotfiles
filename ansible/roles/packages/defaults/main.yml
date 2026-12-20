@@ -27,6 +27,7 @@ packages:
   - { name: sshfs, brew: false }
   - { name: ripgrep }
   - { name: tmux }
+  - { name: herdr, aur: herdr-bin } # upstream's release binary
   - { name: yazi }
   - { name: zoxide }
 
