@@ -1,0 +1,181 @@
+# herdr: tmux's keys and the tmux bar's look.
+# Reload with prefix+R. Every setting, with comments: herdr --default-config
+
+# skip the first-run screen; it would try to write this file
+onboarding = false
+
+
+# Shell
+# ---------------------------------------------
+[terminal]
+default_shell = "zsh"                  # not $SHELL: nix-shell sets that to bash
+new_cwd       = "follow"               # new panes open in the current directory
+# ---------------------------------------------
+
+
+# Look
+# ---------------------------------------------
+[theme]
+name = "gruvbox"
+
+[theme.custom]
+panel_bg      = "reset"                # transparent
+accent        = "#A8737A"              # the tmux pink (#D19097), dimmed: herdr draws
+                                       # the focused pane edge and the active tab with it
+overlay0      = "#7c6f64"              # other pane edges, sidebar labels
+overlay1      = "#a89984"              # clock and hostname
+surface0      = "#3c3836"              # inactive tabs
+surface_dim   = "#3c3836"              # sidebar divider lines
+subtext0      = "#a89984"
+active_row_bg = "#3c3836"
+
+[ui]
+pane_gaps           = false            # one shared line between panes
+pane_outer_borders  = false            # no frame around the pane area
+pane_scrollbars     = false
+tab_bar_position    = "bottom"         # where the tmux status bar was
+status_indicators   = "symbols"        # agent states differ by shape too
+agent_panel_sort    = "priority"       # agents that need an answer come first
+prompt_new_tab_name = false            # a new tab opens at once
+sidebar_width       = 24               # columns, 18-36; no key for it, drag the edge
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "hostname" },
+  { type = "datetime", format = "%H:%M" },
+]
+
+# agent rows in the sidebar. Line 2 is what tells agents in one project apart:
+# claude code puts its session name in the terminal title (the automatic
+# summary, or what /rename set), and a pane name from prefix+P goes in front.
+# Other agents show their kind instead.
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "workspace", "tab"],
+  ["agent", { token = "pane", bold = true }],
+]
+
+[ui.sidebar.agents.rows_by_agent]
+claude = [
+  ["state_icon", "workspace", "tab"],
+  [{ token = "pane", bold = true }, "terminal_title_stripped"],
+]
+
+# the package manager owns the version
+[update]
+version_check = false
+# ---------------------------------------------
+
+
+# Keys
+# ---------------------------------------------
+# Taken before herdr sees them, so not used here:
+#   kitty     alt+h alt+l alt+1..7 alt+t alt+w   (its own tabs; cmd on macos)
+#   hyprland  alt+c/v/a/z/x/s/f/g/r/q            (the mac-style shortcuts)
+#   fcitx5    ctrl+alt+h ctrl+alt+j              (word hints; they swallow the next keys)
+# And the programs inside the panes own most of plain alt: alt+j/k (lists),
+# alt+o/p/t/w (claude code), alt+a/e/m/n (nvim, opencode).
+[keys]
+prefix = "ctrl+a"
+
+# panes. ctrl+h/j/k/l is navigate.sh below; prefix+h/j/k/l is herdr's default
+swap_pane_left   = ["prefix+ctrl+h", "prefix+shift+h"]
+swap_pane_down   = ["prefix+ctrl+j", "prefix+shift+j"]
+swap_pane_up     = ["prefix+ctrl+k", "prefix+shift+k"]
+swap_pane_right  = ["prefix+ctrl+l", "prefix+shift+l"]
+split_vertical   = ["prefix+|", "prefix+v"]       # side by side
+split_horizontal = "prefix+minus"                 # one above the other
+resize_mode      = "prefix+r"                     # then h/l width, j/k height, esc
+
+# tabs (tmux windows)
+previous_tab      = ["prefix+shift+n", "prefix+p"]
+next_tab          = "prefix+n"
+move_tab_previous = "prefix+<"
+move_tab_next     = "prefix+>"
+
+# agents. down / up the sidebar's agents list. Plain alt+j / alt+k must stay
+# free: fzf, the nvim pickers, yazi and aerc all move in their lists with them
+next_agent     = "alt+shift+j"
+previous_agent = "alt+shift+k"
+goto           = "prefix+f"                       # picker of every agent and pane
+
+# herdr itself. prefix+q (quit) is a popup further down
+detach        = "prefix+d"
+reload_config = "prefix+shift+r"
+
+# moved off their defaults to free the tmux keys
+new_workspace = "prefix+shift+c"                  # shift+n is previous tab
+settings      = "prefix+comma"                    # s is the scratch shell
+
+# navigate mode (prefix+w). j/k walk the workspace list
+navigate_workspace_up   = "k"
+navigate_workspace_down = "j"
+navigate_pane_up        = "ctrl+k"
+navigate_pane_down      = "ctrl+j"
+# ---------------------------------------------
+
+
+# ctrl+h/j/k/l
+# ---------------------------------------------
+# navigate.sh: nvim keeps the key, otherwise focus the pane that way
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "~/.config/herdr/navigate.sh left"
+description = "pane left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "~/.config/herdr/navigate.sh down"
+description = "pane down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "~/.config/herdr/navigate.sh up"
+description = "pane up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "~/.config/herdr/navigate.sh right"
+description = "pane right"
+# ---------------------------------------------
+
+
+# Popups
+# ---------------------------------------------
+# quit for good: asks first, then stops this session's server and every pane
+[[keys.command]]
+key = "prefix+q"
+type = "popup"
+command = "bash -c 'read -n1 -p \" Quit herdr and close every pane? (y/n) \" a; [ \"$a\" = y ] && \"$HERDR_BIN_PATH\" server stop'"
+description = "quit herdr"
+width = 50
+height = 3
+
+# the same three as tmux
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "lazygit"
+description = "lazygit"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+s"
+type = "popup"
+command = "exec zsh"
+description = "scratch shell"
+width = "60%"
+height = "60%"
+
+[[keys.command]]
+key = "prefix+shift+s"
+type = "popup"
+command = "cd \"$XDG_DOCUMENTS_DIR/learning/notes\" && nvim quick-note.md"
+description = "quick note"
+width = "60%"
+height = "60%"
+# ---------------------------------------------
