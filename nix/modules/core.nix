@@ -238,6 +238,7 @@ in
 
       # ai
       pkgs-unstable.claude-code
+      pkgs-unstable.codex
       ollama
       opencode
 
