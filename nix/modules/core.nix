@@ -151,6 +151,7 @@ in
       '')
       ripgrep
       tmux
+      pkgs-unstable.herdr # not in 26.05
       yazi
       zoxide
 
@@ -224,10 +225,12 @@ in
       # databases
       (commandsFrom postgresql [ "psql" ])
       mariadb.client # mysql: talks to mysql 8 servers too
+      (commandsFrom redis [ "redis-cli" ])
 
       # networking
       dig
       mtr
+      sshpass
       swaks
       tcpdump
       (commandsFrom inetutils [ "telnet" ])
@@ -236,6 +239,7 @@ in
 
       # ai
       pkgs-unstable.claude-code
+      pkgs-unstable.codex
       ollama
       opencode
 
@@ -344,6 +348,7 @@ in
             "fastfetch"
             "git"
             "glow"
+            "herdr"
             "lazygit"
             "newsboat"
             "opencode"

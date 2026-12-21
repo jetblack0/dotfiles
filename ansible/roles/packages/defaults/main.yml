@@ -28,6 +28,7 @@ packages:
   - { name: sshfs, brew: false }
   - { name: ripgrep }
   - { name: tmux }
+  - { name: herdr, aur: herdr-bin } # upstream's release binary
   - { name: yazi }
   - { name: zoxide }
 
@@ -124,6 +125,7 @@ packages:
   # database clients. brew's are keg-only; .zshrc puts them on PATH
   - { name: postgresql-libs, brew: libpq } # psql
   - { name: mariadb-clients, brew: mysql-client } # mysql
+  - { name: redis, pacman: valkey } # redis-cli; neither has a client-only package
 
   # virtualization
   - { name: qemu-desktop, brew: false }
@@ -140,6 +142,7 @@ packages:
   # networking
   - { name: bind, brew: false }
   - { name: mtr }
+  - { name: sshpass }
   - { name: swaks }
   - { name: tcpdump, brew: false }
   - { name: inetutils, brew: telnet } # telnet
@@ -148,6 +151,7 @@ packages:
 
   # ai
   - { name: claude-code, aur: claude-code, cask: claude-code@latest }
+  - { name: openai-codex, cask: codex } # the cli; brew's codex-app is the desktop app
   - { name: ollama }
   - { name: opencode, tap: anomalyco/tap }
 

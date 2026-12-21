@@ -1,8 +1,13 @@
 local helpers = require("utils.helpers")
 local smart_splits = helpers.safe_require("smart-splits")
 
+-- Name the tmux backend only inside tmux. Inside herdr there is no backend to
+-- name (smart_move asks herdr itself), and a named backend that is not running
+-- makes smart-splits warn "none of the configured backends detected" on every
+-- start.
+local use_tmux = vim.env.TMUX ~= nil and os.getenv("SMART_SPLITS_DISABLE") ~= "1"
 smart_splits.setup({
-  mux = { backend = os.getenv("SMART_SPLITS_DISABLE") ~= "1" and "smart-splits-backend-tmux" or nil },
+  mux = { backend = use_tmux and "smart-splits-backend-tmux" or nil },
 })
 
 -- vim.keymap.set({ 'n', 't' }, '<a-1>', smart_splits.resize_left)
@@ -69,6 +74,27 @@ local function tmux_has_pane(dir_key)
   return tmux_pane_exists(parse_tmux_layout(layout), DIR_NAME[dir_key])
 end
 
+-- herdr has no smart-splits backend since v3, so ask its cli directly.
+-- true: herdr focused the pane that way. false: no pane there.
+-- nil: herdr could not be asked (a popup has no pane id, or the cli failed).
+local function herdr_focus(dir_key)
+  local ok, res = pcall(function()
+    return vim.system(
+      { vim.env.HERDR_BIN_PATH or 'herdr', 'pane', 'focus', '--direction', DIR_NAME[dir_key], '--current' },
+      { text = true }
+    ):wait()
+  end)
+  if not ok or res.code ~= 0 then
+    return nil
+  end
+  local decoded, out = pcall(vim.json.decode, res.stdout or '')
+  local focus = decoded and type(out) == 'table' and out.result and out.result.focus
+  if not focus then
+    return nil
+  end
+  return focus.changed == true
+end
+
 local function window_in_direction(dir_key)
   local cur = vim.api.nvim_get_current_win()
   local pos = vim.fn.win_screenpos(vim.fn.win_id2win(cur))
@@ -108,6 +134,16 @@ local function smart_move(dir_key, mux_fn)
       end
     elseif vim.fn.winnr() ~= vim.fn.winnr(dir_key) then
       vim.cmd.wincmd(dir_key)
+      return
+    end
+
+    -- At an nvim edge inside herdr: herdr moves if a pane exists that way,
+    -- otherwise wrap like the tmux path does. A tmux running inside a herdr
+    -- pane is the nearer multiplexer, so $TMUX keeps the tmux path below.
+    if vim.env.HERDR_ENV and not vim.env.TMUX then
+      if herdr_focus(dir_key) == false and not in_float then
+        wrap_within_nvim(dir_key)
+      end
       return
     end
 
