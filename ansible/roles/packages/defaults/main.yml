@@ -18,6 +18,7 @@ packages:
   - { name: fzf }
   - { name: jq }
   - { name: yq, pacman: go-yq }
+  - { name: watch, pacman: false } # procps-ng on arch
   - { name: kitty, cask: kitty }
   - { name: kitty-terminfo, brew: false }
   - { name: ouch }
