@@ -132,6 +132,13 @@ export LOKI_ORG_ID="ops"
 
 # claude
 # export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1
+# herdr draws kitty images, but answers as libghostty, so claude would not try.
+# Unset elsewhere: a tmux started from herdr would inherit it, and breaks there.
+if [[ $TERM_PROGRAM == herdr ]]; then
+	export CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1
+else
+	unset CLAUDE_CODE_FORCE_TERMINAL_IMAGES
+fi
 
 
 # fzf
