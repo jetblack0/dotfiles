@@ -60,6 +60,11 @@ claude = [
   [{ token = "pane", bold = true }, "terminal_title_stripped"],
 ]
 
+# desktop popup when an agent finishes or needs you, sent through kitty.
+# herdr swallows the agents' own notifications, and skips the tab on screen
+[ui.toast]
+delivery = "terminal"
+
 # the package manager owns the version
 [update]
 version_check = false
