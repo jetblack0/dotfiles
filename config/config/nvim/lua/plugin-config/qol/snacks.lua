@@ -167,6 +167,10 @@ snacks.setup({
           vim.notify("codediff_range: selected items have no .commit field", vim.log.levels.ERROR)
           return
         end
+        -- Older commit on the left, whichever was marked first.
+        if vim.system({ "git", "merge-base", "--is-ancestor", b, a }, { cwd = sel[1].cwd }):wait().code == 0 then
+          a, b = b, a
+        end
         picker:close()
         vim.schedule(function()
           vim.cmd("CodeDiff " .. a .. " " .. b)
@@ -271,6 +275,7 @@ snacks.setup({
 
     sources = {
       git_log = {
+        confirm = "codediff_commit", -- default: check out the commit
         win = {
           input = {
             keys = {
@@ -294,6 +299,7 @@ snacks.setup({
         },
       },
       git_log_file = {
+        confirm = "codediff_commit", -- default: overwrite the file with this version
         win = {
           input = {
             keys = {
