@@ -24,8 +24,6 @@ codediff.setup({
       toggle_view_mode = "i",
     },
     conflict = {
-      next_conflict = "<leader>gn",
-      prev_conflict = "<leader>gN",
       accept_incoming = "<leader>ct",
       accept_current = "<leader>co",
       accept_both = "<S-CR>",
@@ -73,6 +71,22 @@ local function bind_smart_accept(tabpage, tries)
       vim.notify("CodeDiff smart-accept: not in a side panel", vim.log.levels.INFO)
     end
   end
+
+  -- Jump by conflict in merge views, by hunk elsewhere. Giving codediff the same
+  -- keys for both makes it warn.
+  local function jump(hunk, conflict)
+    return function()
+      if session.merge then
+        require("codediff.ui.conflict")[conflict](tabpage)
+      else
+        codediff[hunk]()
+      end
+    end
+  end
+  codediff.set_keymap(tabpage, "n", "<leader>gn", jump("next_hunk", "navigate_next_conflict"),
+    { desc = "Next hunk or conflict" })
+  codediff.set_keymap(tabpage, "n", "<leader>gN", jump("prev_hunk", "navigate_prev_conflict"),
+    { desc = "Previous hunk or conflict" })
 
   for _, bufnr in ipairs({ session.original_bufnr, session.modified_bufnr }) do
     if bufnr and vim.api.nvim_buf_is_valid(bufnr) then
