@@ -10,6 +10,41 @@
     ]
   },
   {
+    "name": "Commit log",
+    "keys": [
+      {
+        "key": "<leader>gl",
+        "mode": "n",
+        "desc": "Open the commit log"
+      },
+      {
+        "key": "<leader>gL",
+        "mode": "n",
+        "desc": "Commit log of the current file"
+      },
+      {
+        "key": "<CR>",
+        "mode": "n",
+        "desc": "What the commit changed (also <C-k>)"
+      },
+      {
+        "key": "<C-j>",
+        "mode": "n",
+        "desc": "The commit vs your files now"
+      },
+      {
+        "key": "<Tab>",
+        "mode": "n",
+        "desc": "Mark a commit"
+      },
+      {
+        "key": "<C-l>",
+        "mode": "n",
+        "desc": "Diff the 2 marked commits, older on the left"
+      }
+    ]
+  },
+  {
     "name": "Explorer",
     "keys": [
       {
