@@ -22,7 +22,14 @@ local folds = vim.api.nvim_create_augroup("remember_folds", { clear = true })
 vim.api.nvim_create_autocmd("BufWinLeave", {
   group = folds,
   pattern = "*.*",
-  command = "mkview",
+  -- mkview saves the current window, which isn't always the one closing.
+  callback = function(args)
+    if vim.bo[args.buf].buftype ~= "" then return end
+    local win = vim.fn.win_findbuf(args.buf)[1]
+    if win then
+      vim.api.nvim_win_call(win, function() vim.cmd("silent! mkview") end)
+    end
+  end,
   desc = "Save the view (folds, cursor) on leaving a window",
 })
 vim.api.nvim_create_autocmd("BufWinEnter", {
