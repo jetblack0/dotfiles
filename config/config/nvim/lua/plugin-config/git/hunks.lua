@@ -29,11 +29,13 @@ Hydra({
     invoke_on_body = true,
     hint = { type = "window", position = { "bottom" } },
   },
+  -- Keep heads off keys which-key or codediff map per buffer (g, z, [, ], q...).
+  -- Pink hydras put those back without their desc, which breaks both plugins.
   heads = {
     { "j", nav("next"), { desc = "next" } },
     { "k", nav("prev"), { desc = "prev" } },
-    { "g", nav("first"), { desc = "first" } },
-    { "G", nav("last"), { desc = "last" } },
+    { "K", nav("first"), { desc = "first" } },
+    { "J", nav("last"), { desc = "last" } },
     {
       "s",
       run(function(gitsigns)
@@ -45,6 +47,5 @@ Hydra({
     { "p", run(function(gitsigns) gitsigns.preview_hunk_inline() end), { desc = "preview" } },
     { "b", run(function(gitsigns) gitsigns.blame_line({ full = true }) end), { desc = "blame" } },
     { "<Esc>", nil, { exit = true, desc = "done" } },
-    { "q", nil, { exit = true, desc = false } },
   },
 })

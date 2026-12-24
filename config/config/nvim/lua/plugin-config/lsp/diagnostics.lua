@@ -39,6 +39,5 @@ Hydra({
     { "V", toggle("virtual_lines"), { desc = "virtual lines" } },
     { "l", function() vim.diagnostic.setloclist() end, { desc = "loclist" } },
     { "<Esc>", nil, { exit = true, desc = "done" } },
-    { "q", nil, { exit = true, desc = false } },
   },
 })
