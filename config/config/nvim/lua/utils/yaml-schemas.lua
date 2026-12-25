@@ -22,7 +22,7 @@ M.defined_schemas = {
   },
   {
     name = "GitLab CI",
-    url = "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json",
+    uri = "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json",
     file_pattern = "**/*.gitlab-ci.{yml,yaml}",
   },
   {
@@ -82,7 +82,7 @@ M.defined_schemas = {
   -- Kubernetes
   {
     name = "Helm Chart.yaml",
-    url = "https://www.schemastore.org/chart.json",
+    uri = "https://www.schemastore.org/chart.json",
     file_pattern = "Chart.yaml",
   },
   {
