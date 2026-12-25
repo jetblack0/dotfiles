@@ -142,6 +142,21 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 -- })
 
 
+-- Comments
+-- ---------------------------------------------
+-- gc and gcc are built in, but nvim doesn't know how these write comments.
+local comment_strings = {
+  helm = "# %s",
+  jinja = "{# %s #}",
+}
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = vim.tbl_keys(comment_strings),
+  callback = function(args) vim.bo[args.buf].commentstring = comment_strings[args.match] end,
+  desc = "Set the comment style for gc",
+})
+
+
 -- Indentation
 -- ---------------------------------------------
 local two_space_filetypes = {

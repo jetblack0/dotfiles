@@ -220,13 +220,6 @@ require("lazy").setup({
 			require("plugin-config.lsp.conform")
 		end,
   },
-  -- Comment.
-	{
-		"numToStr/Comment.nvim",
-		config = function()
-			require("plugin-config.lsp.comment")
-		end,
-	},
   -- Other nice stuff.
   {
     'Bekaboo/dropbar.nvim',
