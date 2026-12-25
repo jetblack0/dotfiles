@@ -1,12 +1,15 @@
 local M = {}
 
---- The repo the current buffer belongs to, wherever nvim was started. Buffers
+--- The repo of the current diff or file, wherever nvim was started. Buffers
 --- without a file (explorer, terminal) use nvim's working directory.
 --- Says so and returns nil when there is no repo.
 --- @return string?
 function M.root()
+  local ok, codediff = pcall(require, "codediff")
+  local diff = ok and codediff.get_session()
   local file = vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) or ""
-  local root = vim.fs.root(file ~= "" and file or vim.fn.getcwd(), ".git")
+  local root = diff and diff.git_root
+    or vim.fs.root(file ~= "" and file or vim.fn.getcwd(), ".git")
   if not root then
     vim.notify("Not in a git repository", vim.log.levels.WARN)
   end

@@ -94,17 +94,8 @@ end
 
 --- Entry point: push the current buffer's repo.
 function M.push()
-  local dir = vim.fn.expand("%:p:h")
-  if dir == "" then
-    dir = vim.fn.getcwd()
-  end
-
-  local top = git(dir, { "rev-parse", "--show-toplevel" })
-  if top.code ~= 0 then
-    notify("Not a git repository", vim.log.levels.ERROR)
-    return
-  end
-  local root = trim(top.stdout)
+  local root = require("utils.git").root()
+  if not root then return end
 
   local branch = trim(git(root, { "branch", "--show-current" }).stdout)
   if branch == "" then
