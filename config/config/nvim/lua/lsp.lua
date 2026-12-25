@@ -403,10 +403,10 @@ vim.lsp.config.nginx_language_server = {
 for server_name, v in pairs(lsputils.enabled_servers) do
   if helpers.command_exists(v["cmd"]) then
     vim.lsp.enable(server_name)
-  else
+  elseif not v.optional then
     local msg = string.format(
       "Executable '%s' for server '%s' not found! Server will not be enabled",
-      lsp_executable,
+      v.cmd,
       server_name
     )
     vim.notify(msg, vim.log.levels.WARN, { title = "Nvim-config" })

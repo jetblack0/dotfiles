@@ -56,6 +56,7 @@ packages:
 
   # editor & docs
   - { name: neovim }
+  - { name: nixfmt, pacman: false } # only in the aur on arch
   - { name: glow }
   - { name: tealdeer }
 

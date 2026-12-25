@@ -203,6 +203,8 @@ in
       rustc
       shellcheck
       shfmt
+      nil # language server for nix
+      nixfmt
 
       # python tooling
       uv

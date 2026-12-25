@@ -18,7 +18,9 @@ M.enabled_servers = {
   yamlls =                          { cmd = "yaml-language-server", mason = "yamlls" },
   ansiblels =                       { cmd = "ansible-language-server", mason = "ansiblels" },
   terraformls =                     { cmd = "terraform-ls", mason = "terraformls" },
-  -- nil_ls =                          { cmd = "nil" },
+  -- Installed by nix. Not in Mason, which has to compile it and needs the nix
+  -- command for that, so other machines go without.
+  nil_ls =                          { cmd = "nil", optional = true },
   dockerls =                        { cmd = "docker-langserver", mason = "dockerls" },
   -- groovyls =                     { cmd = "java", mason = "groovyls" },
   -- nginx_language_server =           { cmd = "nginx-language-server", mason = "nginx_language_server" },
