@@ -59,13 +59,15 @@ gitsigns.setup {
 
 vim.keymap.set("n", "<leader>ga", function()
   local file = vim.fn.expand("%:p")
-  if file == "" then
+  if file == "" or vim.bo.buftype ~= "" then
     vim.notify("Buffer has no file", vim.log.levels.WARN)
     return
   end
+  local root = git_util.root()
+  if not root then return end
   local rel = vim.fn.fnamemodify(file, ":.")
 
-  local status = vim.system({ "git", "status", "--porcelain", "--", file }, { text = true }):wait()
+  local status = vim.system({ "git", "status", "--porcelain", "--", file }, { text = true, cwd = root }):wait()
   if status.code ~= 0 then
     vim.notify("git status failed: " .. (status.stderr or ""), vim.log.levels.ERROR)
     return
@@ -86,7 +88,7 @@ vim.keymap.set("n", "<leader>ga", function()
     local cmd = (x == "A")
       and { "git", "rm", "--cached", "--quiet", "--", file }
       or { "git", "restore", "--staged", "--", file }
-    local r = vim.system(cmd, { text = true }):wait()
+    local r = vim.system(cmd, { text = true, cwd = root }):wait()
     if r.code == 0 then
       vim.notify("Unstaged: " .. rel, vim.log.levels.INFO)
       refresh()
@@ -96,7 +98,7 @@ vim.keymap.set("n", "<leader>ga", function()
   end
 
   if x == "?" then
-    local r = vim.system({ "git", "add", "--", file }, { text = true }):wait()
+    local r = vim.system({ "git", "add", "--", file }, { text = true, cwd = root }):wait()
     if r.code == 0 then
       vim.notify("Staged untracked file: " .. rel, vim.log.levels.INFO)
       refresh()
@@ -118,7 +120,7 @@ vim.keymap.set("n", "<leader>ga", function()
         end
       end)
     else
-      local r = vim.system({ "git", "add", "--", file }, { text = true }):wait()
+      local r = vim.system({ "git", "add", "--", file }, { text = true, cwd = root }):wait()
       if r.code == 0 then
         vim.notify("Staged: " .. rel, vim.log.levels.INFO)
         refresh()
