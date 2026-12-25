@@ -135,7 +135,7 @@ keymap("v", ">", ">gv", default_map_opts)
 keymap("v", "<a-j>", ":m '>+1<CR>gv=gv", default_map_opts)
 keymap("v", "<a-k>", ":m '<-2<CR>gv=gv", default_map_opts)
 -- Replace text when yank but don't copy these text
-keymap("v", "p", "\"_dP", default_map_opts)
+keymap("v", "p", "P", default_map_opts)
 
 
 -- Virtual Block Mode
