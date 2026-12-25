@@ -11,8 +11,8 @@ local options = {
 	-- smartindent stays off: it stops > from moving lines that start with #.
 	-- Show tab as four space wide, but still a \t.
 	tabstop = 4,
-	-- Sets the number of columns for a TAB.
-	softtabstop = 4,
+	-- Tab and backspace follow shiftwidth.
+	softtabstop = -1,
 	-- Default width for indentations.
 	shiftwidth = 4,
 	
