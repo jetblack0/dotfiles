@@ -1,7 +1,5 @@
 local helpers = require("utils.helpers")
 local snacks = helpers.safe_require("snacks")
--- local opencode = helpers.safe_require("opencode")
--- if not snacks and opencode then return end
 
 -- Define which file types should the plguin be loaded.
 local indent_line_filetypes = {
@@ -126,8 +124,6 @@ snacks.setup({
     enabled = true,
 
     actions = {
-      opencode_send = function(...) return opencode.snacks_picker_send(...) end,
-
       -- Move nvim's cwd so the new root outlives the explorer.
       explorer_focus_cd = function(picker)
         vim.cmd.cd(picker:dir())
@@ -235,7 +231,6 @@ snacks.setup({
     win = {
       input = {
         keys = {
-          ["<a-a>"] = { "opencode_send", mode = { "n", "i" } },
           ["/"] = "toggle_focus",
           ["<a-j>"] = { "list_down", mode = { "i", "n" } },
           ["<a-k>"] = { "list_up", mode = { "i", "n" } },
