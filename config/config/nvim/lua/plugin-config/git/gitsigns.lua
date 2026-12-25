@@ -13,6 +13,11 @@ gitsigns.setup {
     changedelete = { text = "│" },
   },
 
+  -- Off until toggled with <leader>gB.
+  current_line_blame_opts = { delay = 250 },
+  current_line_blame_formatter = " <summary> • <author_time:%m-%d-%Y %H:%M:%S> • <author>",
+  current_line_blame_formatter_nc = " Not committed yet",
+
   on_attach = function(bufnr)
     local keymap = vim.keymap.set
     local opts = { silent = false }
@@ -56,6 +61,8 @@ gitsigns.setup {
     end, opt("Previous hunk"))
   end
 }
+
+vim.keymap.set("n", "<leader>gB", gitsigns.toggle_current_line_blame, { desc = "Toggle git blame" })
 
 vim.keymap.set("n", "<leader>ga", function()
   local file = vim.fn.expand("%:p")

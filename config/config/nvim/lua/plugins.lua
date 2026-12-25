@@ -159,13 +159,6 @@ require("lazy").setup({
     end,
 	},
 	{
-		"f-person/git-blame.nvim",
-    event = "VeryLazy",
-    config = function()
-      require("plugin-config.git.gitblame")
-    end,
-	},
-	{
 		"esmuellert/codediff.nvim",
     dependencies = { "MunifTanjim/nui.nvim" },
     -- cmd = "CodeDiff",
