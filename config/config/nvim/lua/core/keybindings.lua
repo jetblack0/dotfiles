@@ -126,20 +126,15 @@ end, default_map_opts)
 -- zM	Close all folds
 
 
--- Virtual Mode
+-- Visual mode
 -- ---------------------------------------------
--- Keep in virual mode when indenting lines
-keymap("v", "<", "<gv", default_map_opts)
-keymap("v", ">", ">gv", default_map_opts)
--- Move text up and down
-keymap("v", "<a-j>", ":m '>+1<CR>gv=gv", default_map_opts)
-keymap("v", "<a-k>", ":m '<-2<CR>gv=gv", default_map_opts)
--- Replace text when yank but don't copy these text
-keymap("v", "p", "P", default_map_opts)
-
-
--- Virtual Block Mode
--- ---------------------------------------------
--- Move text up and down
-keymap("x", "<a-j>", ":move '>+1<CR>gv-gv", default_map_opts)
-keymap("x", "<a-k>", ":move '<-2<CR>gv-gv", default_map_opts)
+-- Map these with "x", not "v": "v" also covers select mode, where the keys
+-- have to type over a snippet placeholder.
+-- Stay in visual mode when indenting lines.
+keymap("x", "<", "<gv", default_map_opts)
+keymap("x", ">", ">gv", default_map_opts)
+-- Move lines up and down.
+keymap("x", "<a-j>", ":m '>+1<CR>gv=gv", default_map_opts)
+keymap("x", "<a-k>", ":m '<-2<CR>gv=gv", default_map_opts)
+-- Replace the selection without copying it.
+keymap("x", "p", "P", default_map_opts)
