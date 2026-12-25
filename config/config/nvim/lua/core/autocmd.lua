@@ -165,6 +165,13 @@ local function set_indent(width)
   end
 end
 
+-- Groovy has no indent script, so smartindent does it. Its comments aren't #.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "groovy",
+  callback = function() vim.opt_local.smartindent = true end,
+  desc = "Indent groovy with smartindent",
+})
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = two_space_filetypes,
   callback = set_indent(2),

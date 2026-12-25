@@ -8,7 +8,7 @@ local options = {
 	-- System: Indentations
 	-- ---------------------------------------------
 	autoindent = true,
-	smartindent = true,
+	-- smartindent stays off: it stops > from moving lines that start with #.
 	-- Show tab as four space wide, but still a \t.
 	tabstop = 4,
 	-- Sets the number of columns for a TAB.

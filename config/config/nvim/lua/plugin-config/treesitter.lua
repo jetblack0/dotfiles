@@ -34,3 +34,13 @@ vim.api.nvim_create_autocmd("FileType", {
     pcall(function() vim.treesitter.start() end)
   end,
 })
+
+-- Nix has no indent script either.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("TreesitterIndent", { clear = true }),
+  desc = "Indent with tree-sitter",
+  pattern = "nix",
+  callback = function()
+    vim.opt_local.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end,
+})
