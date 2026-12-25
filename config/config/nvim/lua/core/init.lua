@@ -1,4 +1,5 @@
 require("core.options")
 require("core.keybindings")
+require("core.splits")
 require("core.autocmd")
 require("core.commands")
