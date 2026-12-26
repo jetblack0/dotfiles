@@ -157,6 +157,18 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 
+-- Lists
+-- ---------------------------------------------
+-- Quickfix and location lists, the markdown outline (gO) is one too.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "qf",
+  callback = function(args)
+    vim.keymap.set("n", "o", "<CR>", { buffer = args.buf, desc = "Open the entry under the cursor" })
+  end,
+  desc = "Open list entries with o",
+})
+
+
 -- Indentation
 -- ---------------------------------------------
 local two_space_filetypes = {
