@@ -1,4 +1,5 @@
--- Preview markdown inside nvim: render-markdown plus inline images, one toggle.
+-- Markdown previews: inside nvim (render-markdown plus inline images) and in
+-- the browser (live-preview).
 local M = {}
 
 local inline = {} -- buffer -> its snacks inline images
@@ -28,6 +29,21 @@ function M.toggle()
   local on = not render.get(buf)
   render.set_buf(on)
   if on then show_images(buf) else hide_images(buf) end
+end
+
+local in_browser -- the file live-preview is showing
+
+function M.toggle_browser()
+  local preview = require("livepreview")
+  local file = vim.api.nvim_buf_get_name(0)
+  if preview.is_running() and in_browser == file then
+    return preview.close()
+  end
+  in_browser = file
+  -- It serves the cwd. For a file outside of it, serve the file's own folder.
+  local outside = vim.fs.relpath(vim.uv.cwd(), file) == nil
+  require("livepreview.config").set({ dynamic_root = outside })
+  vim.cmd("LivePreview start")
 end
 
 return M
