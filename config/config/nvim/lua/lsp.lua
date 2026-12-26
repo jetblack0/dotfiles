@@ -94,6 +94,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.lsp.config.rust_analyzer = {
   filetypes = { "rust" },
   cmd = { "rust-analyzer" },
+  root_markers = { "Cargo.toml", ".git" },
 	flags = {
 		debounce_text_changes = 150,
 	},
