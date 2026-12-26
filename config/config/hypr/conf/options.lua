@@ -23,6 +23,7 @@ hl.config({
 			size    = 4,
 			passes  = 1,
 		},
+		wobble = { enabled = true },
 	},
 
 	input = {
@@ -73,6 +74,7 @@ hl.config({
 			border_locked_inactive = theme.ui.group_border_locked_inactive,
 		},
 		groupbar = {
+			disable_when_only = true,
 			font_family = "CodeNewRoman Nerd Font Propo",
 			font_size   = 10,
 			height      = 16,
