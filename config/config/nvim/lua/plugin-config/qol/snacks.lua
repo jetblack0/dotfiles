@@ -466,7 +466,7 @@ snacks.setup({
       inline = false,
       float = false,
       max_width = 60,
-      max_height = 20,
+      max_height = 12,
     }
   },
 

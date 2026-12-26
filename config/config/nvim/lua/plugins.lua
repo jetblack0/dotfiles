@@ -225,13 +225,31 @@ require("lazy").setup({
 	  cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
 	  build = "cd app && npm install",
 		keys = {
-			{ "<leader>m", ":MarkdownPreviewToggle<CR>", "n", desc = "Toogle markdown preview", silent = true, noremap = true },
+			{ "<leader>M", ":MarkdownPreviewToggle<CR>", "n", desc = "Toogle markdown preview", silent = true, noremap = true },
 		},
 	  ft = { "markdown" },
 	  init = function()
       vim.g.mkdp_filetypes = { "markdown" }
 	  end,
 	},
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    keys = {
+      {
+        "<leader>m",
+        function() require("plugin-config.markdown").toggle() end,
+        ft = "markdown",
+        desc = "Toggle markdown preview inside nvim",
+      },
+    },
+    opts = {
+      enabled = false, -- off until <leader>m
+      anti_conceal = { enabled = false }, -- keep the cursor line rendered too
+      overrides = { preview = { enabled = true } }, -- :RenderMarkdown preview, side by side
+    },
+  },
 	{
 		"mzlogin/vim-markdown-toc",
 		ft = { "markdown" }
