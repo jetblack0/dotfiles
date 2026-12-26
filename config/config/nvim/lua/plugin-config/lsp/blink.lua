@@ -91,12 +91,7 @@ blink.setup {
 
 -- Additional keybindings
 -- ---------------------------------------------
--- vim.keymap.set("n", "<leader>z", function()
---   blink.setup.buffer({ enabled = false }) 
---     vim.notify("Turn off cmp", vim.log.levels.INFO, { title = "Autocomplete" })
--- end, { desc = "Turn off blink.cmp" })
---
--- vim.keymap.set("n", "<leader>x", function()
---     vim.notify("Turn on blink.cmp", vim.log.levels.INFO, { title = "Autocomplete" })
---   blink.setup.buffer({ enabled = true }) 
--- end, { desc = "Turn on cmp" })
+vim.keymap.set("n", "<leader>x", function()
+  vim.b.completion = vim.b.completion == false
+  vim.notify("Completion " .. (vim.b.completion and "on" or "off") .. " in this buffer")
+end, { desc = "Toggle completion in this buffer" })
