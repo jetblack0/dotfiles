@@ -6,7 +6,6 @@ if not nvim_lint then return end
 nvim_lint.linters_by_ft = {
   nix = { "statix" },
   -- lua = { "luacheck" },
-  groovy = { "npm-groovy-lint" },
   -- sh = { "shellcheck" },
   -- yaml = { "yamllint" },
 }

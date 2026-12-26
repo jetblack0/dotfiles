@@ -242,14 +242,6 @@ require("lazy").setup({
 		"mzlogin/vim-markdown-toc",
 		ft = { "markdown" }
 	},
-  -- Ops
-  -- Jenkins
-  --[[ NOTE: Ensure you have JENKINS_USER_ID, JENKINS_URL, and also either
-  JENKINS_API_TOKEN or JENKINS_PASSWORD set. ]]
-	-- {
-	-- 	"ckipp01/nvim-jenkinsfile-linter",
-	-- 	ft = { "groovy.jenkinsfile" }
-	-- },
 
 
   -- Quality of life

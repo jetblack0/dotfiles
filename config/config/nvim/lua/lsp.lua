@@ -377,19 +377,6 @@ vim.lsp.config.dockerls = {
   on_attach = on_attach
 }
 
--- Groovy (Jenkins)
-local home = vim.fn.expand("$HOME")
-vim.lsp.config.groovyls = {
-  filetypes = { "groovy" },
-  cmd = {
-    "java",
-    "-jar",
-    home .. "/.local/share/nvim/mason/packages/groovy-language-server/build/libs/groovy-language-server-all.jar",
-  },
-  capabilities = capabilities,
-  on_attach = on_attach,
-}
-
 -- Nginx
 vim.lsp.config.nginx_language_server = {
   filetypes = { "nginx" },
