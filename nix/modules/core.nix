@@ -205,6 +205,7 @@ in
       shfmt
       nil # language server for nix
       nixfmt
+      (callPackage ../packages/jenkins-lint.nix { })
 
       # python tooling
       uv

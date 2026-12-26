@@ -8,3 +8,11 @@
 
 - name: Install packages
   ansible.builtin.include_tasks: "{{ ansible_facts['os_family'] | lower }}.yml"
+
+# Only on PyPI. nvim checks jenkins pipelines with it.
+- name: Install jenkins-lint with uv
+  ansible.builtin.command: uv tool install jenkins-lint==2.6.1
+  args:
+    creates: "{{ ansible_facts['user_dir'] }}/.local/bin/jenkins-lint"
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH }}"
