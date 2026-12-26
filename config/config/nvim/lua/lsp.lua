@@ -332,7 +332,8 @@ vim.lsp.config.ansiblels = {
 -- Terraform
 vim.lsp.config.terraformls = {
   filetypes = { "terraform", "terraform-vars" },
-  cmd = { "terraform-ls", "serve" },
+  -- It logs everything to stderr, which nvim saves as errors in lsp.log.
+  cmd = { "terraform-ls", "serve", "-log-file=/dev/null" },
 	capabilities = capabilities,
   root_markers = { ".terraform", ".git" },
   on_attach = on_attach
