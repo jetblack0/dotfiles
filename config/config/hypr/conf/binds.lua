@@ -92,9 +92,12 @@ hl.bind("ALT + G", mac("g"), d("find next"))
 hl.bind("ALT + SHIFT + G", mac("g", true), d("find previous"))
 hl.bind("ALT + R", mac("r"), d("reload"))
 
--- window switcher: opens on the held SUPER, Tab advances (Shift+Tab back),
--- releasing SUPER commits.
-hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher"), d("window switcher", nograb))
+-- workspace overview (hyprtasking, plugins.lua): every workspace in a grid.
+-- Left-drag moves a window to another workspace, right-click enters one,
+-- the same key closes it.
+hl.bind(mainMod .. " + Tab", function()
+	hl.plugin.hyprtasking.toggle("cursor")
+end, d("workspace overview", nograb))
 
 -- session. lock is the only one bound directly; the rest live in the session
 -- panel above
