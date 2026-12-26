@@ -60,19 +60,6 @@ let
           value.source = pkgs.yaziPlugins.${n};
         }) names
       ));
-
-  nvimDir = dotfiles + "/config/nvim";
-  nvimWritable = [
-    "lazy-lock.json"
-    "cheatsheet.json"
-  ];
-  # Take the entire nvim directory, then remove those writable files
-  nvimLinked = lib.fileset.toSource {
-    root = nvimDir;
-    fileset = lib.fileset.difference nvimDir (
-      lib.fileset.unions (map (f: nvimDir + "/${f}") nvimWritable)
-    );
-  };
 in
 {
   # per-host knobs
@@ -359,6 +346,7 @@ in
             "herdr"
             "lazygit"
             "newsboat"
+            "nvim"
             "opencode"
             "shell"
             "tmux"
@@ -371,25 +359,7 @@ in
         })
         # yazi's plugins/ is untracked (ya pkg owns it on arch), so the flake
         # never copies it -- deploy them from nixpkgs instead
-        // yaziPluginFiles
-        // {
-          nvim = {
-            source = nvimLinked;
-            recursive = true;
-          };
-        };
-
-      # Seed the cheatsheet once; reset the lockfile on every switch so the
-      # plugin pins always match the repo
-      home.activation.nvimWritableFiles = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-        t="$HOME/.config/nvim/cheatsheet.json"
-        if [ ! -e "$t" ] || [ -L "$t" ]; then
-          run rm -f "$t"
-          run install -Dm644 ${nvimDir + "/cheatsheet.json"} "$t"
-        fi
-        run rm -f "$HOME/.config/nvim/lazy-lock.json"
-        run install -Dm644 ${nvimDir + "/lazy-lock.json"} "$HOME/.config/nvim/lazy-lock.json"
-      '';
+        // yaziPluginFiles;
 
       home.file =
         binScripts ""

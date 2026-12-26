@@ -71,7 +71,11 @@ local function save(sections)
   for _, s in ipairs(sections) do
     rows[#rows + 1] = "  " .. vim.json.encode(s)
   end
-  local f = assert(io.open(store, "w"))
+  local f = io.open(store, "w")
+  if not f then
+    vim.notify("cheatsheet.json is read-only here, edit it in the dotfiles repo", vim.log.levels.WARN)
+    return
+  end
   f:write("[\n" .. table.concat(rows, ",\n") .. "\n]\n")
   f:close()
 end

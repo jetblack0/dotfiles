@@ -15,6 +15,13 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- On nixos the lock file is read-only: only the repo changes the pins. Lazy
+-- rewrites it after every restore, clean or install, and would error.
+local lockfile = vim.fn.stdpath("config") .. "/lazy-lock.json"
+if vim.fn.filereadable(lockfile) == 1 and vim.fn.filewritable(lockfile) == 0 then
+  require("lazy.manage.lock").update = function() end
+end
+
 -- Lazy vim configuration.
 local lazy_config = {
 	ui = {
