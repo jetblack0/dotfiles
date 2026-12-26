@@ -24,7 +24,11 @@ blink.setup {
   },
 
   sources = {
-    default = { "lsp", "path", "buffer" },
+    default = { "lsp", "path", "snippets", "buffer" },
+    providers = {
+      -- Kubernetes snippets in helm templates too.
+      snippets = { opts = { extended_filetypes = { helm = { "yaml" } } } },
+    },
   },
 
   appearance = {
