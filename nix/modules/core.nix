@@ -199,13 +199,18 @@ in
       tree-sitter
       gcc
       gnumake
-      cargo
-      rustc
       shellcheck
       shfmt
       nil # language server for nix
       nixfmt
       (callPackage ../packages/jenkins-lint.nix { })
+
+      # rust
+      # For small projects. Others bring their own toolchain in a dev shell.
+      cargo
+      (callPackage ../packages/rustc-with-src.nix { })
+      clippy
+      rustfmt
 
       # python tooling
       uv
