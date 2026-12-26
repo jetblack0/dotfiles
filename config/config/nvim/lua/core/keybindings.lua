@@ -14,7 +14,7 @@ end
 local keymap = vim.keymap.set
 
 -- Use space key as the leader key. 
-keymap("", "<Space>", "<Nop>", default_map_opts)
+keymap({ "n", "x", "o" }, "<Space>", "<Nop>", default_map_opts)
 vim.g.mapleader = " "
 
 -- Unbind some of the default keys.

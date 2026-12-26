@@ -23,7 +23,7 @@ conform.setup({
 })
 
 -- Keybindings.
-vim.keymap.set("", "<leader>F", function() conform.format({ async = true, lsp_format = "fallback" }) end, {
+vim.keymap.set({ "n", "x", "o" }, "<leader>F", function() conform.format({ async = true, lsp_format = "fallback" }) end, {
   desc = "Conform format",
   noremap = true,
   silent = false
