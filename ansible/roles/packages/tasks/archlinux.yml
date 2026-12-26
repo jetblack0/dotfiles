@@ -54,6 +54,14 @@
       {{ packages_gpu_drivers.keys() | list | join(', ') }}.
   when: gpu_vendor | length > 0
 
+# rustup brings its own cargo and rustc, and pacman won't swap the two itself.
+- name: Remove the rust package in favour of rustup
+  become: true
+  community.general.pacman:
+    name: rust
+    state: absent
+  when: "'rustup' not in packages_exclude"
+
 - name: Install packages with pacman
   become: true
   community.general.pacman:
@@ -102,6 +110,17 @@
   changed_when: false
   failed_when: false
   check_mode: false
+
+# With rustup every user needs a toolchain of their own, and paru is written in
+# rust.
+- name: Give the AUR build user a rust toolchain
+  become: true
+  become_user: aur_builder
+  environment: "{{ packages_proxy_env }}"
+  ansible.builtin.command: rustup toolchain install stable --profile minimal
+  args:
+    creates: /var/lib/aur_builder/.rustup/toolchains
+  when: "'rustup' not in packages_exclude"
 
 # Built from source rather than paru-bin.
 - name: Build and install paru

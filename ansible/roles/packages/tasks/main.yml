@@ -9,6 +9,18 @@
 - name: Install packages
   ansible.builtin.include_tasks: "{{ ansible_facts['os_family'] | lower }}.yml"
 
+# rustfmt and clippy are part of the default profile. rust-analyzer needs
+# rust-src to complete the standard library. The paths match .zshenv.
+- name: Install the stable rust toolchain
+  ansible.builtin.command: rustup toolchain install stable --component rust-src
+  args:
+    creates: "{{ ansible_facts['user_dir'] }}/.local/share/rustup/toolchains"
+  environment:
+    PATH: "/opt/homebrew/opt/rustup/bin:/usr/local/opt/rustup/bin:{{ ansible_env.PATH }}"
+    RUSTUP_HOME: "{{ ansible_facts['user_dir'] }}/.local/share/rustup"
+    CARGO_HOME: "{{ ansible_facts['user_dir'] }}/.local/share/cargo"
+  when: "'rustup' not in packages_exclude"
+
 # Only on PyPI. nvim checks jenkins pipelines with it.
 - name: Install jenkins-lint with uv
   ansible.builtin.command: uv tool install jenkins-lint==2.6.1
