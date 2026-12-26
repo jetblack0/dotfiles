@@ -220,18 +220,22 @@ require("lazy").setup({
   -- Language Specific
   --------------------
   -- Markdown
-	{
-	  "iamcco/markdown-preview.nvim",
-	  cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-	  build = "cd app && npm install",
-		keys = {
-			{ "<leader>M", ":MarkdownPreviewToggle<CR>", "n", desc = "Toogle markdown preview", silent = true, noremap = true },
-		},
-	  ft = { "markdown" },
-	  init = function()
-      vim.g.mkdp_filetypes = { "markdown" }
-	  end,
-	},
+  {
+    "brianhuster/live-preview.nvim",
+    cmd = "LivePreview",
+    keys = {
+      {
+        "<leader>M",
+        function() require("plugin-config.markdown").toggle_browser() end,
+        ft = "markdown",
+        desc = "Toggle markdown preview in the browser",
+      },
+    },
+    config = function()
+      -- One port per nvim, so two of them can preview at the same time.
+      require("livepreview.config").set({ port = 20000 + vim.uv.os_getpid() % 10000 })
+    end,
+  },
   {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
