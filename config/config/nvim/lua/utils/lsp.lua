@@ -22,7 +22,6 @@ M.enabled_servers = {
   -- command for that, so other machines go without.
   nil_ls =                          { cmd = "nil", optional = true },
   dockerls =                        { cmd = "docker-langserver", mason = "dockerls" },
-  -- groovyls =                     { cmd = "java", mason = "groovyls" },
   -- nginx_language_server =           { cmd = "nginx-language-server", mason = "nginx_language_server" },
   docker_compose_language_service = { cmd = "docker-compose-langserver", mason = "docker_compose_language_service" },
 }
@@ -31,7 +30,6 @@ M.enabled_servers = {
 M.ensured_installed = helpers.extract(M.enabled_servers, "mason")
 
 M.tools = {
-  "npm-groovy-lint",
   "statix",
 }
 

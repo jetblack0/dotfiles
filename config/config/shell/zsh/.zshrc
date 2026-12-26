@@ -50,6 +50,7 @@ case "$OSTYPE" in
 				$HOMEBREW_PREFIX/opt/util-linux/sbin(N)
 				$HOMEBREW_PREFIX/opt/util-linux/bin(N)
 				$HOMEBREW_PREFIX/opt/mysql-client/bin(N)
+				$HOMEBREW_PREFIX/opt/rustup/bin(N)
 				$path
 			)
 

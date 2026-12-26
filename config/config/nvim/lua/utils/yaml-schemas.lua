@@ -33,12 +33,12 @@ M.defined_schemas = {
   {
     name = "Prometheus configs",
     uri = "https://www.schemastore.org/prometheus.json",
-    file_pattern = "prometheus*.{yml,yaml}"
+    file_pattern = "prometheus!(*rules).{yml,yaml}"
   },
   {
     name = "Prometheus rules",
     uri = "https://www.schemastore.org/prometheus.rules.json",
-    file_pattern = "{prometheus_rules,rules}.{yml,yaml}"
+    file_pattern = "{prometheus*rules,rules}.{yml,yaml}"
   },
   {
     name = "Alertmanager",

@@ -6,7 +6,15 @@ if not blink then return end
 blink.setup {
   keymap = {
     preset = "default",
-    ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
+    -- In a snippet, Tab moves to the next field unless you picked an entry.
+    ["<Tab>"] = {
+      function(cmp)
+        if cmp.snippet_active() then return cmp.accept() end
+        return cmp.select_and_accept()
+      end,
+      "snippet_forward",
+      "fallback",
+    },
     ['<S-Tab>'] = { 'snippet_backward', "fallback" },
     ["<a-k>"] = { "select_prev", "fallback" },
     ["<a-j>"] = { "select_next", "fallback" },
@@ -24,7 +32,11 @@ blink.setup {
   },
 
   sources = {
-    default = { "lsp", "path", "buffer" },
+    default = { "lsp", "path", "snippets", "buffer" },
+    providers = {
+      -- Kubernetes snippets in helm templates too.
+      snippets = { opts = { extended_filetypes = { helm = { "yaml" } } } },
+    },
   },
 
   appearance = {
@@ -32,6 +44,11 @@ blink.setup {
   },
 
   completion = {
+    list = {
+      selection = {
+        preselect = function() return not blink.snippet_active({ direction = 1 }) end,
+      },
+    },
     documentation = {
       auto_show = true,
     },
@@ -74,12 +91,7 @@ blink.setup {
 
 -- Additional keybindings
 -- ---------------------------------------------
--- vim.keymap.set("n", "<leader>z", function()
---   blink.setup.buffer({ enabled = false }) 
---     vim.notify("Turn off cmp", vim.log.levels.INFO, { title = "Autocomplete" })
--- end, { desc = "Turn off blink.cmp" })
---
--- vim.keymap.set("n", "<leader>x", function()
---     vim.notify("Turn on blink.cmp", vim.log.levels.INFO, { title = "Autocomplete" })
---   blink.setup.buffer({ enabled = true }) 
--- end, { desc = "Turn on cmp" })
+vim.keymap.set("n", "<leader>x", function()
+  vim.b.completion = vim.b.completion == false
+  vim.notify("Completion " .. (vim.b.completion and "on" or "off") .. " in this buffer")
+end, { desc = "Toggle completion in this buffer" })

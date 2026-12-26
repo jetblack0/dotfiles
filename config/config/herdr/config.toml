@@ -107,6 +107,8 @@ goto           = "prefix+f"                       # picker of every agent and pa
 previous_workspace = "alt+shift+h"
 next_workspace     = "alt+shift+l"
 switch_workspace   = "alt+shift+1..9"             # kitty's alt+1..7 tab keys with shift
+open_worktree      = "prefix+shift+o"             # prefix+shift+g makes a new one
+remove_worktree    = "prefix+shift+e"             # asks first; gitignored files go without a warning
 
 # herdr itself. prefix+q (quit) is a popup further down
 detach        = "prefix+d"

@@ -94,6 +94,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.lsp.config.rust_analyzer = {
   filetypes = { "rust" },
   cmd = { "rust-analyzer" },
+  root_markers = { "Cargo.toml", ".git" },
 	flags = {
 		debounce_text_changes = 150,
 	},
@@ -332,7 +333,8 @@ vim.lsp.config.ansiblels = {
 -- Terraform
 vim.lsp.config.terraformls = {
   filetypes = { "terraform", "terraform-vars" },
-  cmd = { "terraform-ls", "serve" },
+  -- It logs everything to stderr, which nvim saves as errors in lsp.log.
+  cmd = { "terraform-ls", "serve", "-log-file=/dev/null" },
 	capabilities = capabilities,
   root_markers = { ".terraform", ".git" },
   on_attach = on_attach
@@ -374,19 +376,6 @@ vim.lsp.config.dockerls = {
     }
   },
   on_attach = on_attach
-}
-
--- Groovy (Jenkins)
-local home = vim.fn.expand("$HOME")
-vim.lsp.config.groovyls = {
-  filetypes = { "groovy" },
-  cmd = {
-    "java",
-    "-jar",
-    home .. "/.local/share/nvim/mason/packages/groovy-language-server/build/libs/groovy-language-server-all.jar",
-  },
-  capabilities = capabilities,
-  on_attach = on_attach,
 }
 
 -- Nginx

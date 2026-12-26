@@ -13,7 +13,6 @@ conform.setup({
       -- 'ruff_fix',
       'ruff_format',
     },
-    -- groovy = { "npm-groovy-lint" },
     nix = { "nixfmt" },
     -- Uses OpenTofu's `tofu fmt` (canonical HCL, same output as
     -- `terraform fmt`). Doesn't rely on terraform-ls, which can't format
@@ -24,7 +23,7 @@ conform.setup({
 })
 
 -- Keybindings.
-vim.keymap.set("", "<leader>F", function() conform.format({ async = true, lsp_format = "fallback" }) end, {
+vim.keymap.set({ "n", "x", "o" }, "<leader>F", function() conform.format({ async = true, lsp_format = "fallback" }) end, {
   desc = "Conform format",
   noremap = true,
   silent = false
