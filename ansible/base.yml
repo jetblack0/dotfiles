@@ -16,3 +16,8 @@
     - role: firefox
       tags: firefox
       when: ansible_facts['os_family'] == 'Darwin' and firefox_enable | bool
+    # Last: when the pinned commit doesn't build for a new Hyprland yet, the
+    # run fails here with everything else already in place.
+    - role: hyprtasking
+      tags: hyprtasking
+      when: ansible_facts['os_family'] == 'Archlinux' and 'hyprland' not in packages_exclude

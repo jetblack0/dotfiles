@@ -1,0 +1,12 @@
+---
+# The commit to build. It has to suit the installed Hyprland; bump it
+# together with the rev in nix/modules/desktop.nix.
+hyprtasking_repo: https://github.com/raybbian/hyprtasking
+hyprtasking_version: ad97f082d661f521f783749c50caad9e2509f9d8
+
+# Where it gets built; built-for in here records the commit and the Hyprland
+# of the last build, so an unchanged pair skips the rebuild.
+hyprtasking_build: "{{ ansible_facts['user_dir'] }}/.cache/hyprtasking-build"
+
+# Where conf/plugins.lua loads it from.
+hyprtasking_dest: "{{ ansible_facts['user_dir'] }}/.local/share/hypr/plugins"
