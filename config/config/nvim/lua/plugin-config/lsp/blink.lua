@@ -6,7 +6,15 @@ if not blink then return end
 blink.setup {
   keymap = {
     preset = "default",
-    ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
+    -- In a snippet, Tab moves to the next field unless you picked an entry.
+    ["<Tab>"] = {
+      function(cmp)
+        if cmp.snippet_active() then return cmp.accept() end
+        return cmp.select_and_accept()
+      end,
+      "snippet_forward",
+      "fallback",
+    },
     ['<S-Tab>'] = { 'snippet_backward', "fallback" },
     ["<a-k>"] = { "select_prev", "fallback" },
     ["<a-j>"] = { "select_next", "fallback" },
@@ -36,6 +44,11 @@ blink.setup {
   },
 
   completion = {
+    list = {
+      selection = {
+        preselect = function() return not blink.snippet_active({ direction = 1 }) end,
+      },
+    },
     documentation = {
       auto_show = true,
     },
