@@ -44,7 +44,8 @@ local on_attach = function(client, bufnr)
 	client.server_capabilities.documentFormattingProvider = true
 
   if client.name == 'yamlls' then
-    vim.keymap.set('n', '<leader>t', function() require("utils.yaml-schemas").list_schemas() end, opt("List available YAML/JSON schemas"))
+    vim.keymap.set('n', '<leader>t', yaml_schema.pick, opt("List available YAML/JSON schemas"))
+    vim.keymap.set('n', '<leader>T', yaml_schema.detect, opt("Detect the YAML schema and add it as a comment"))
   end
 end
 
@@ -256,12 +257,13 @@ vim.lsp.config.yamlls = {
       format = {
         enable = true
       },
+      -- Off: its list is downloaded on every start, 2 to 10 seconds. The
+      -- schemas are in utils/yaml-schemas.lua.
       schemaStore = {
         enable = false,
         url = "",
       },
-      -- schemas = require('schemastore').yaml.schemas(),
-      schemas = yaml_schema.as_lsp_schemas(),
+      schemas = yaml_schema.by_filename(),
     },
   },
 	capabilities = capabilities,
