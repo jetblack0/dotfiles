@@ -7,6 +7,38 @@
     mode: "0644"
     remote_src: true
 
+# Claude Code
+# ---------------------------------------------
+# Claude merges every *.json in managed-settings.d in name order, on top of
+# ~/.claude/settings.json, which it writes itself (/model, /effort). The two
+# files here win over that one, so /config can't change their keys.
+- name: Ensure the claude code settings directory exists
+  become: true
+  ansible.builtin.file:
+    path: /etc/claude-code/managed-settings.d
+    state: directory
+    mode: "0755"
+
+- name: Install the shared claude code settings
+  become: true
+  ansible.builtin.copy:
+    src: "{{ system_src }}/claude-code/10-dotfiles.json"
+    dest: /etc/claude-code/managed-settings.d/10-dotfiles.json
+    mode: "0644"
+    remote_src: true
+
+# This machine's own settings, never in the repo. force: the link may point
+# at nothing yet. Claude skips it while the file is missing, but refuses to
+# start if it isn't valid json.
+- name: Link the private claude code settings
+  become: true
+  ansible.builtin.file:
+    src: "{{ system_claude_private_settings }}"
+    dest: /etc/claude-code/managed-settings.d/50-private.json
+    state: link
+    force: true
+    follow: false
+
 - name: Change the login shell to zsh
   become: true
   ansible.builtin.user:

@@ -1,0 +1,47 @@
+#!/usr/bin/env -S jq -rjf
+# ----------------------------------------------------------------------------
+# Status line for Claude Code. It pipes the session's state in as json and
+# shows what this prints:
+#
+#   Opus 5.6 | effort: high | ctx: 62% | 5h: 10% | 7d: 72%
+#
+# Set in config/etc/claude-code/10-dotfiles.json. All the fields:
+# https://code.claude.com/docs/en/statusline#available-data
+#
+# A value claude doesn't send is left out. 5h and 7d (plan usage) only come
+# with a session's first reply.
+# ----------------------------------------------------------------------------
+
+# Colors
+# ---------------------------------------------
+def rose:  "209;144;151";   # model, the accent
+def gray:  "168;153;132";   # labels, gruvbox
+def quiet: "156;143;145";   # values, under 50%
+def tan:   "194;160;126";   # from 50%
+def deep:  "201;123;132";   # from 75%
+
+def ink($rgb): "\u001b[38;2;\($rgb)m\(.)";
+def bold: "\u001b[1m\(.)\u001b[22m";
+def reset: "\u001b[0m";
+
+
+# Parts
+# ---------------------------------------------
+def named($name): ("\($name): " | ink(gray)) + .;
+
+def percent($name):
+  values | round
+  | (if . >= 75 then deep elif . >= 50 then tan else quiet end) as $rgb
+  | "\(.)%" | ink($rgb) | named($name);
+
+
+# Line
+# ---------------------------------------------
+[
+  (.model.display_name | values | ltrimstr("Claude ") | ink(rose) | bold),
+  (.effort.level | values | ink(quiet) | named("effort")),
+  (.context_window.used_percentage | percent("ctx")),
+  (.rate_limits.five_hour.used_percentage | percent("5h")),
+  (.rate_limits.seven_day.used_percentage | percent("7d"))
+]
+| map(. + reset) | join(" | ")
