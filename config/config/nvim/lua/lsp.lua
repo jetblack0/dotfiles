@@ -380,6 +380,31 @@ vim.lsp.config.dockerls = {
   on_attach = on_attach
 }
 
+-- Helm templates
+vim.lsp.config.helm_ls = {
+  filetypes = { "helm" },
+  cmd = { "helm_ls", "serve" },
+  root_markers = { "Chart.yaml" },
+  settings = {
+    ["helm-ls"] = {
+      logLevel = "error",
+      -- It runs yamlls itself for the kubernetes fields around the templating.
+      yamlls = {
+        path = "yaml-language-server",
+        initTimeoutSeconds = 15,
+        config = {
+          schemas = { kubernetes = "templates/**" },
+          completion = true,
+          hover = true,
+          schemaStore = { enable = false, url = "" }, -- on by default, and slow
+        },
+      },
+    },
+  },
+  capabilities = capabilities,
+  on_attach = on_attach,
+}
+
 -- Nginx
 vim.lsp.config.nginx_language_server = {
   filetypes = { "nginx" },

@@ -16,6 +16,7 @@ M.enabled_servers = {
 
   -- Ops
   yamlls =                          { cmd = "yaml-language-server", mason = "yamlls" },
+  helm_ls =                         { cmd = "helm_ls", mason = "helm_ls" },
   ansiblels =                       { cmd = "ansible-language-server", mason = "ansiblels" },
   terraformls =                     { cmd = "terraform-ls", mason = "terraformls" },
   -- Installed by nix. Not in Mason, which has to compile it and needs the nix
