@@ -17,7 +17,7 @@ M.schemas = {
     name = "Docker compose",
     url = "https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json",
     files = { "{compose,docker-compose}.{yml,yaml}", "{compose,docker-compose}.*.{yml,yaml}" },
-    content = { "services:%s*$", "%s+image:" },
+    content = { "services:%s*$", "%s+image:%s*%S+[:/]%S" }, -- image: name:tag
   },
   -- CI
   {
@@ -91,6 +91,22 @@ M.schemas = {
     content = { "receivers:%s*$", "service:%s*$", "%s+pipelines:%s*$" },
   },
   -- Others
+  {
+    name = "OpenAPI",
+    url = "https://www.schemastore.org/openapi-3.X.json",
+    files = { "openapi.{yml,yaml}" },
+    content = { "openapi:%s*[\"']?3%." },
+  },
+  {
+    name = "pnpm workspace",
+    url = "https://www.schemastore.org/pnpm-workspace.json",
+    files = { "pnpm-workspace.yaml" },
+  },
+  {
+    name = "pre-commit",
+    url = "https://www.schemastore.org/pre-commit-config.json",
+    files = { ".pre-commit-config.yaml" },
+  },
   {
     name = "lazygit",
     url = "https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json",
