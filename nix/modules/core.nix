@@ -322,6 +322,25 @@ in
     ];
 
 
+    # claude code
+    # ---------------------------------------------
+    # Settings come from three places. Claude merges every *.json in
+    # managed-settings.d in name order, on top of ~/.claude/settings.json:
+    #   10-dotfiles.json          shared, from this repo
+    #   50-private.json           this machine only, never in the repo
+    #   ~/.claude/settings.json   written by claude itself (/model, /effort)
+    # The two here win over the last one, so /config can't change their keys.
+    environment.etc."claude-code/managed-settings.d/10-dotfiles.json" = {
+      source = dotfiles + "/etc/claude-code/10-dotfiles.json";
+      mode = "0644";
+    };
+
+    # A plain link, like the private zsh files. Claude skips it while the file
+    # is missing, but refuses to start if it isn't valid json.
+    environment.etc."claude-code/managed-settings.d/50-private.json".source =
+      "${config.users.users.${username}.home}/assets/config/claude/settings.json";
+
+
     # home-manager
     # ---------------------------------------------
     home-manager.useGlobalPkgs = true;
