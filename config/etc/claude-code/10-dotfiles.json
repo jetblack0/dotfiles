@@ -10,8 +10,7 @@
   "theme": "dark",
   "statusLine": {
     "type": "command",
-    "command": "bash ~/.claude/coralline/statusline.sh",
-    "refreshInterval": 1
+    "command": "~/.local/bin/claude-statusline"
   },
   "agentPushNotifEnabled": true
 }
