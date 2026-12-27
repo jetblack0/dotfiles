@@ -13,6 +13,18 @@ local function plugin_dir()
 	return dir .. "/hypr/plugins"
 end
 
--- hyprtasking: the workspace overview on SUPER+Tab (binds.lua). No options
--- set, so it has the plugin's stock look and touchpad gestures.
+-- hyprtasking: the workspace overview on SUPER+Tab (binds.lua). Stock look
+-- and touchpad gestures, apart from the gap below.
 hl.plugin.load(plugin_dir() .. "/libhyprtasking.so")
+
+-- The gap between tiles shows the plugin's background, a solid blue. Make
+-- it as wide as the tile border (border_size, 4), in proportion to the
+-- screen, so the borders cover all of it.
+hl.config({
+	plugin = {
+		hyprtasking = {
+			gap_size = 4,
+			grid = { gaps_use_aspect_ratio = true },
+		},
+	},
+})
