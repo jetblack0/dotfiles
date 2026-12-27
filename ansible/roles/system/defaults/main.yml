@@ -2,6 +2,9 @@
 # The repo's etc/ tree.
 system_src: "{{ playbook_dir | dirname }}/config/etc"
 
+# Claude Code settings for this machine only, next to the private zsh files.
+system_claude_private_settings: "{{ ansible_facts['user_dir'] }}/assets/config/claude/settings.json"
+
 system_docker_group: false
 
 # Copy the firmware's windows licence table (MSDM) to
