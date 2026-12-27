@@ -23,7 +23,6 @@ hl.config({
 			size    = 4,
 			passes  = 1,
 		},
-		wobble = { enabled = true },
 	},
 
 	input = {
