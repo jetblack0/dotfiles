@@ -6,3 +6,27 @@
     dest: /etc/zshenv
     mode: "0644"
     remote_src: true
+
+# Claude Code
+# ---------------------------------------------
+# Same file as on Linux, in the place claude reads on macOS. It wins over
+# ~/.claude/settings.json, so /config can't change its keys. No private file
+# here: a mac has nothing to keep out of the repo.
+- name: Ensure the claude code settings directory exists
+  become: true
+  ansible.builtin.file:
+    path: /Library/Application Support/ClaudeCode/managed-settings.d
+    state: directory
+    owner: root
+    group: wheel
+    mode: "0755"
+
+- name: Install the shared claude code settings
+  become: true
+  ansible.builtin.copy:
+    src: "{{ system_src }}/claude-code/10-dotfiles.json"
+    dest: /Library/Application Support/ClaudeCode/managed-settings.d/10-dotfiles.json
+    owner: root
+    group: wheel
+    mode: "0644"
+    remote_src: true
