@@ -44,8 +44,8 @@ local on_attach = function(client, bufnr)
 	client.server_capabilities.documentFormattingProvider = true
 
   if client.name == 'yamlls' then
-    vim.keymap.set('n', '<leader>t', yaml_schema.pick, opt("List available YAML/JSON schemas"))
-    vim.keymap.set('n', '<leader>T', yaml_schema.detect, opt("Detect the YAML schema and add it as a comment"))
+    vim.keymap.set('n', '<leader>t', yaml_schema.pick, opt("List available YAML/JSON schemas", { buffer = bufnr }))
+    vim.keymap.set('n', '<leader>T', yaml_schema.detect, opt("Detect the YAML schema and add it as a comment", { buffer = bufnr }))
   end
 end
 
