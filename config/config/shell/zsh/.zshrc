@@ -8,10 +8,6 @@
 # shellcheck disable=SC2154,SC1105,SC2211,SC2288  # (( $+commands[x] )) guards
 # shellcheck disable=SC1036,SC2206  # (N), the zsh "skip if missing" qualifier
 
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 
 # Keymap
 # ---------------------------------------------
@@ -72,8 +68,6 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d "$ZINIT_HOME/.git" ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-zinit ice depth=1; zinit light romkatv/powerlevel10k
-
 zinit wait lucid for \
     zdharma-continuum/fast-syntax-highlighting \
  blockf \
@@ -104,7 +98,7 @@ zinit cdreplay -q
 
 # Prompt
 # ---------------------------------------------
-[[ ! -f "$ZDOTDIR/.p10k.zsh" ]] || source "$ZDOTDIR/.p10k.zsh"
+source "$ZDOTDIR/plugins/prompt.zsh"
 
 # pure
 # PURE_CMD_MAX_EXEC_TIME=10

@@ -23,6 +23,7 @@ skip_global_compinit=1
 export ZDOTDIR="$XDG_CONFIG_HOME"/shell/zsh
 export ZSH_COMPDUMP="$XDG_CACHE_HOME"/zsh/.zcompdump-${(%):-%m}-${ZSH_VERSION}
 export INPUTRC="$XDG_CONFIG_HOME"/shell/inputrc
+export STARSHIP_CONFIG="$XDG_CONFIG_HOME"/shell/starship.toml
 
 
 # Default programs

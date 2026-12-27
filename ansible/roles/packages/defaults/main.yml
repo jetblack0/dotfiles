@@ -30,6 +30,7 @@ packages:
   - { name: tmux }
   - { name: herdr, aur: herdr-bin } # upstream's release binary
   - { name: yazi }
+  - { name: starship }
   - { name: zoxide }
 
   # fonts

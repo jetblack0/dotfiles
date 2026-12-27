@@ -1,0 +1,105 @@
+# The powerlevel10k look (p10k-pure): dir, git, aws, duration, then the symbol.
+# plugins/prompt.zsh puts the git profile where \u001f is.
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = "$username$hostname$directory\u001f$aws$cmd_duration$line_break$nix_shell$python$character"
+
+[profiles]
+git = "$git_branch$git_commit$git_state$git_status"
+
+
+# Line 1
+# ---------------------------------------------
+# user@host, only over ssh or as root
+[username]
+format = "[$user]($style)"
+style_user = "242"
+style_root = "white"
+
+[hostname]
+format = "[@$hostname]($style) "
+style = "242"
+
+[directory]
+format = "[$path]($style) "
+style = "purple"
+truncation_length = 0
+truncate_to_repo = false
+
+# only when AWS_PROFILE is set; force_display skips its credentials check
+[aws]
+format = "([aws:$profile]($style) )"
+style = "blue"
+force_display = true
+
+[cmd_duration]
+format = "[$duration]($style)"
+style = "yellow"
+min_time = 5000
+
+
+# Git, run in the background
+# ---------------------------------------------
+[git_branch]
+format = "[$branch]($style)"
+style = "242"
+only_attached = true
+
+[git_commit]
+format = "[@$hash]($style)"
+style = "242"
+commit_hash_length = 8
+
+[git_state]
+format = "[|$state( $progress_current/$progress_total)]($style)"
+style = "red"
+rebase = "rebase"
+merge = "merge"
+revert = "revert"
+cherry_pick = "cherry"
+bisect = "bisect"
+am = "am"
+am_or_rebase = "am/rebase"
+
+# prompt.zsh turns a run of * into one
+[git_status]
+format = "([$conflicted$deleted$renamed$modified$typechanged$staged$untracked](242))([ $ahead_behind](cyan)) "
+conflicted = "*"
+deleted = "*"
+renamed = "*"
+modified = "*"
+typechanged = "*"
+staged = "*"
+untracked = "*"
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇣⇡"
+
+
+# Line 2
+# ---------------------------------------------
+# nix-shell and nix develop. "nix shell" sets nothing to detect it by, and
+# heuristic = true looks for /nix/store in PATH, which nixos always has.
+[nix_shell]
+format = "[$state]($style) "
+style = "242"
+impure_msg = "nix"
+pure_msg = "nix pure"
+
+# the virtualenv's name; nothing to detect, so no files are scanned
+[python]
+format = "[$virtualenv]($style) "
+style = "242"
+generic_venv_names = ["venv", ".venv", "env", "virtualenv"]
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[character]
+format = "$symbol "
+success_symbol = "[󱙝 ](white)"
+error_symbol = "[󱙝 ](red)"
+vimcmd_symbol = "[󱙜 ](white)"
+vimcmd_visual_symbol = "[󱙜 ](white)"
+vimcmd_replace_symbol = "[󱙜 ](white)"
+vimcmd_replace_one_symbol = "[󱙜 ](white)"

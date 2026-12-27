@@ -137,6 +137,7 @@ in
         ln -s ${_7zz}/bin/7zz $out/bin/7z
       '')
       ripgrep
+      starship
       tmux
       pkgs-unstable.herdr # not in 26.05
       yazi
