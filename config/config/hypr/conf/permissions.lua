@@ -35,3 +35,11 @@ hl.permission({
 	type = "screencopy",
 	mode = "allow",
 })
+
+-- our plugins (plugins.lua). Hyprland asks before loading a plugin too; this
+-- rule matches the plugin's path, not a program.
+hl.permission({
+	binary = [[.*/hypr/plugins/libhyprtasking\.so]],
+	type = "plugin",
+	mode = "allow",
+})

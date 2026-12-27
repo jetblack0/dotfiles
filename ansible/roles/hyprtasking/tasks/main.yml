@@ -1,0 +1,68 @@
+---
+# hyprtasking, the workspace overview on SUPER+Tab (hypr conf/plugins.lua).
+# Hyprland loads a plugin only on the exact version it was built for, so it
+# is built here against the installed headers (they come with the hyprland
+# package), and again when Hyprland or the pinned commit changes. meson and
+# gcc come from the package list.
+
+# State
+# ---------------------------------------------
+- name: Read the installed Hyprland version
+  ansible.builtin.command: pacman -Q hyprland
+  register: hyprtasking_hyprland
+  changed_when: false
+
+- name: Look for an installed plugin
+  ansible.builtin.stat:
+    path: "{{ hyprtasking_dest }}/libhyprtasking.so"
+  register: hyprtasking_plugin
+
+
+# Build
+# ---------------------------------------------
+# As the user. Skipped as a whole, the fetch included, while the plugin on
+# disk matches the wanted commit and the installed Hyprland.
+- name: Build and install hyprtasking
+  vars:
+    hyprtasking_wanted: "{{ hyprtasking_version }} {{ hyprtasking_hyprland.stdout }}"
+  when: >-
+    not hyprtasking_plugin.stat.exists
+    or lookup('ansible.builtin.file', hyprtasking_build ~ '/built-for', errors='ignore')
+       != hyprtasking_wanted
+  block:
+    - name: Fetch the hyprtasking source
+      ansible.builtin.git:
+        repo: "{{ hyprtasking_repo }}"
+        dest: "{{ hyprtasking_build }}/src"
+        version: "{{ hyprtasking_version }}"
+
+    - name: Build hyprtasking
+      ansible.builtin.shell:
+        cmd: |
+          set -eu
+          rm -rf build
+          meson setup build --buildtype=release
+          meson compile -C build
+        chdir: "{{ hyprtasking_build }}/src"
+      changed_when: true
+
+    - name: Ensure the plugin directory exists
+      ansible.builtin.file:
+        path: "{{ hyprtasking_dest }}"
+        state: directory
+        mode: "0755"
+
+    # A running Hyprland keeps the plugin it loaded; the new one loads at
+    # the next login.
+    - name: Install hyprtasking
+      ansible.builtin.copy:
+        src: "{{ hyprtasking_build }}/src/build/libhyprtasking.so"
+        dest: "{{ hyprtasking_dest }}/libhyprtasking.so"
+        mode: "0755"
+        remote_src: true
+
+    - name: Record what the plugin was built for
+      ansible.builtin.copy:
+        content: "{{ hyprtasking_wanted }}\n"
+        dest: "{{ hyprtasking_build }}/built-for"
+        mode: "0644"

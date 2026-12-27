@@ -162,6 +162,9 @@ packages:
 
   # desktop
   - { name: hyprland, brew: false }
+  # builds the hyprtasking plugin (roles/hyprtasking), with the gcc and
+  # pkgconf listed under wine
+  - { name: meson, brew: false }
   # opens Terminal=true apps (nvim, yazi) for xdg-open and gtk apps; picks
   # the terminal from ~/.config/xdg-terminals.list
   - { name: xdg-terminal-exec, brew: false }
