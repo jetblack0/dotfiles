@@ -131,16 +131,6 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   desc = "Detect Ansible YAML by a nearby ansible.cfg",
 })
 
--- Docker Compose.
--- vim.filetype.add({
---   filename = {
---     ["compose.yaml"] = "yaml.docker-compose",
---     ["compose.yml"] = "yaml.docker-compose",
---     ["docker-compose.yaml"] = "yaml.docker-compose",
---     ["docker-compose.yml"] = "yaml.docker-compose",
---   },
--- })
-
 
 -- Comments
 -- ---------------------------------------------

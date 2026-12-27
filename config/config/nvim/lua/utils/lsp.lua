@@ -24,7 +24,6 @@ M.enabled_servers = {
   nil_ls =                          { cmd = "nil", optional = true },
   dockerls =                        { cmd = "docker-langserver", mason = "dockerls" },
   -- nginx_language_server =           { cmd = "nginx-language-server", mason = "nginx_language_server" },
-  docker_compose_language_service = { cmd = "docker-compose-langserver", mason = "docker_compose_language_service" },
 }
 
 

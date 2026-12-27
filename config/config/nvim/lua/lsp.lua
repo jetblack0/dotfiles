@@ -356,14 +356,7 @@ vim.lsp.config.nil_ls = {
   },
 }
 
--- Docker and docker compose
--- vim.lsp.config.docker_compose_language_service = {
---   filetypes = { "yaml.docker-compose", "docker-compose" },
---   cmd = { "docker-compose-langserver", "--stdio" },
---   root_markers = { "docker-compose.yaml", "docker-compose.yml", "compose.yaml", "compose.yml" },
---   on_attach = on_attach
--- }
-
+-- Dockerfile. Compose files get their checks from yamlls.
 vim.lsp.config.dockerls = {
   cmd = { "docker-langserver", "--stdio" },
   filetypes = { "dockerfile" },
