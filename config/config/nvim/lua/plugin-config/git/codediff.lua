@@ -41,6 +41,13 @@ local keymap = vim.keymap.set
 
 keymap("n", "<leader>gd", ":CodeDiff<CR>", opt("Codediff on HEAD"))
 
+keymap("n", "<leader>gu", function()
+  local explorer = require("codediff.config").options.explorer
+  explorer.untracked = explorer.untracked == "no" and "all" or "no"
+  codediff.refresh()
+  vim.notify("Untracked files: " .. (explorer.untracked == "no" and "hidden" or "shown"))
+end, opt("Toggle untracked files in diffs"))
+
 keymap("n", "<leader>gm", function()
   local file = vim.fn.expand("%:p")
   if file == "" then
