@@ -6,6 +6,7 @@
   },
   "autoCompactEnabled": false,
   "idleCompaction": false,
+  "autoMemoryEnabled": false,
   "tui": "fullscreen",
   "theme": "dark",
   "statusLine": {
