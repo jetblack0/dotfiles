@@ -3,6 +3,7 @@
 // opencode, and it wins over cli.json.
 {
   "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": { "name": "gruvbox-transparent" },
   "keybinds": {
     "leader": "ctrl+s",
     // same as claude code
