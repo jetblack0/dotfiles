@@ -395,6 +395,14 @@ in
         run mkdir -p "$HOME/.claude"
         run cp -r --remove-destination --no-preserve=mode ${dotfiles + "/claude"}/. "$HOME/.claude/"
       '';
+
+      # herdr runs a plugin only once it is registered, and remembers the real
+      # path, so the link in ~/.config would go stale. Register the store path
+      # on every switch instead. A failure must not stop the switch.
+      home.activation.herdrAgentIcon = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        run --silence ${pkgs-unstable.herdr}/bin/herdr plugin link ${dotfiles + "/config/herdr/agent-icon"} \
+          || warnEcho "herdr: could not register the agent icon plugin"
+      '';
     };
   };
 }
