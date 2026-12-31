@@ -45,29 +45,27 @@ tab_bar_right = [
 ]
 
 # agent rows in the sidebar. Line 2 is what tells agents in one project apart:
-# claude code puts its session name in the terminal title (the automatic
-# summary, or what /rename set), and a pane name from prefix+P goes in front.
-# Other agents show their kind instead.
+# claude code and opencode put their session name in the terminal title, and a
+# pane name from prefix+P goes in front. Other agents show their kind instead.
 [ui.sidebar.agents]
 rows = [
   ["state_icon", "workspace", "tab"],
   ["agent", { token = "pane", bold = true }],
 ]
 
-# $icon is the agent's logo, set by the plugin in agent-icon/. The dot after
-# it is herdr's own, there is no setting for it
+# the icon's shape is the state, its color is the agent
 [ui.sidebar.agents.rows_by_agent]
 claude = [
-  ["state_icon", "workspace", "tab"],
-  [{ token = "$icon", fg = "#d98a6a" }, { token = "pane", bold = true }, "terminal_title_stripped"],
+  [{ token = "state_icon", fg = "#d98a6a" }, "workspace", "tab"],
+  [{ token = "pane", bold = true }, "terminal_title_stripped"],
 ]
 codex = [
-  ["state_icon", "workspace", "tab"],
-  [{ token = "$icon", fg = "#83a598" }, "agent", { token = "pane", bold = true }],
+  [{ token = "state_icon", fg = "#83a598" }, "workspace", "tab"],
+  ["agent", { token = "pane", bold = true }],
 ]
 opencode = [
-  ["state_icon", "workspace", "tab"],
-  [{ token = "$icon", fg = "#d3869b" }, "agent", { token = "pane", bold = true }],
+  [{ token = "state_icon", fg = "#d3869b" }, "workspace", "tab"],
+  [{ token = "pane", bold = true }, "terminal_title_stripped"],
 ]
 
 # desktop popup when an agent finishes or needs you, sent through kitty.

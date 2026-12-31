@@ -53,9 +53,6 @@
 - name: Initialize the yazi plugins
   ansible.builtin.import_tasks: yazi.yml
 
-- name: Register the herdr plugin
-  ansible.builtin.import_tasks: herdr.yml
-
 - name: Render the per-host hypr state
   ansible.builtin.import_tasks: hypr.yml
 
