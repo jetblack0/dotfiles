@@ -1,0 +1,21 @@
+// The MCP servers I use, so a new machine has them. Loaded on top of
+// opencode.jsonc, which has the models and stays out of the repo.
+// "opencode mcp add" writes to that one: copy the entry here to keep it.
+// No keys in here, use {env:NAME} or {file:~/path}. A syntax error drops the
+// whole file without a warning.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      // opens its own chrome window, separate from the everyday one. By itself
+      // it only finds google chrome, and the linux machines have chromium.
+      "chrome": {
+        "type": "local",
+        "command": [
+          "sh", "-c",
+          "c=$(command -v chromium); exec npx -y chrome-devtools-mcp@latest --no-usage-statistics --redact-network-headers ${c:+--executablePath=$c}"
+        ]
+      }
+    }
+  }
+}
