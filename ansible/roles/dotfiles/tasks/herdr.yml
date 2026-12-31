@@ -1,0 +1,20 @@
+---
+# herdr runs a plugin only once it is registered, and remembers the folder.
+# It rereads the files there by itself, so once per machine is enough.
+- name: See whether herdr knows the agent icon plugin
+  ansible.builtin.command:
+    argv: [herdr, plugin, list, --plugin, local.agent-icon, --json]
+  environment:
+    # brew's bin is not on ansible's non-login PATH
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH }}"
+  register: dotfiles_herdr_plugin
+  changed_when: false
+  check_mode: false
+
+- name: Register the agent icon plugin
+  when: (dotfiles_herdr_plugin.stdout | from_json).result.plugins | length == 0
+  ansible.builtin.command:
+    argv: [herdr, plugin, link, "{{ dotfiles_dest }}/herdr/agent-icon"]
+  environment:
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH }}"
+  changed_when: true
