@@ -54,10 +54,20 @@ rows = [
   ["agent", { token = "pane", bold = true }],
 ]
 
+# $icon is the agent's logo, set by the plugin in agent-icon/. The dot after
+# it is herdr's own, there is no setting for it
 [ui.sidebar.agents.rows_by_agent]
 claude = [
   ["state_icon", "workspace", "tab"],
-  [{ token = "pane", bold = true }, "terminal_title_stripped"],
+  [{ token = "$icon", fg = "#d98a6a" }, { token = "pane", bold = true }, "terminal_title_stripped"],
+]
+codex = [
+  ["state_icon", "workspace", "tab"],
+  [{ token = "$icon", fg = "#83a598" }, "agent", { token = "pane", bold = true }],
+]
+opencode = [
+  ["state_icon", "workspace", "tab"],
+  [{ token = "$icon", fg = "#d3869b" }, "agent", { token = "pane", bold = true }],
 ]
 
 # desktop popup when an agent finishes or needs you, sent through kitty.

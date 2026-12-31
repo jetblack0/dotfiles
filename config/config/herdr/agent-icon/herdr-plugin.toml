@@ -1,0 +1,12 @@
+# Reports each agent's logo as $icon, for the agent rows in ../config.toml.
+# herdr runs a plugin only once it is registered (herdr plugin link <folder>);
+# ansible and nix do that.
+id = "local.agent-icon"
+name = "Agent icon"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+platforms = ["linux", "macos"]
+
+[[events]]
+on = "pane.agent_detected"
+command = ["sh", "icon.sh"]
