@@ -1,0 +1,6 @@
+---
+# Every file under claude_src lands under claude_dest at the same path.
+# ---------------------------------------------
+claude_src: "{{ playbook_dir | dirname }}/config/claude"
+
+claude_dest: "{{ ansible_facts['user_dir'] }}/.claude"

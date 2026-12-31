@@ -1,0 +1,53 @@
+---
+# Claude Code
+# ---------------------------------------------
+# Files claude reads from its own directory and nowhere else. Copied in, never
+# removed, and nothing else in there is touched.
+#
+# Skipped until the directory exists. Claude makes it on first start, and
+# data.yml refuses to link the second home over a directory that is not empty.
+- name: Look for the claude code directory
+  ansible.builtin.stat:
+    path: "{{ claude_dest }}"
+    follow: true
+  register: claude_dest_stat
+
+- name: Install the claude code files
+  when: claude_dest_stat.stat.isdir | default(false)
+  block:
+    - name: Find the claude code directories
+      ansible.builtin.find:
+        paths: "{{ claude_src }}"
+        file_type: directory
+        recurse: true
+        hidden: true
+      register: claude_dirs
+
+    # No mode: a directory claude already made keeps its permissions.
+    - name: Create the claude code directories
+      ansible.builtin.file:
+        path: "{{ claude_dest }}/{{ item | relpath(claude_src) }}"
+        state: directory
+      loop: "{{ claude_dirs.files | map(attribute='path') | sort }}"
+      loop_control:
+        label: "{{ item | relpath(claude_src) }}"
+
+    - name: Find the claude code files
+      ansible.builtin.find:
+        paths: "{{ claude_src }}"
+        file_type: file
+        recurse: true
+        hidden: true
+      register: claude_files
+
+    # One copy per file: a single directory copy leaves a dangling link in
+    # place (the store link nixos would leave on a shared data drive).
+    - name: Copy the claude code files
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ claude_dest }}/{{ item | relpath(claude_src) }}"
+        mode: "0644"
+        remote_src: true
+      loop: "{{ claude_files.files | map(attribute='path') | sort }}"
+      loop_control:
+        label: "{{ item | relpath(claude_src) }}"
