@@ -45,18 +45,26 @@ tab_bar_right = [
 ]
 
 # agent rows in the sidebar. Line 2 is what tells agents in one project apart:
-# claude code puts its session name in the terminal title (the automatic
-# summary, or what /rename set), and a pane name from prefix+P goes in front.
-# Other agents show their kind instead.
+# claude code and opencode put their session name in the terminal title, and a
+# pane name from prefix+P goes in front. Other agents show their kind instead.
 [ui.sidebar.agents]
 rows = [
   ["state_icon", "workspace", "tab"],
   ["agent", { token = "pane", bold = true }],
 ]
 
+# the workspace name is in the agent's color
 [ui.sidebar.agents.rows_by_agent]
 claude = [
-  ["state_icon", "workspace", "tab"],
+  ["state_icon", { token = "workspace", fg = "#b8886f" }, "tab"],
+  [{ token = "pane", bold = true }, "terminal_title_stripped"],
+]
+codex = [
+  ["state_icon", { token = "workspace", fg = "#80a3a2" }, "tab"],
+  ["agent", { token = "pane", bold = true }],
+]
+opencode = [
+  ["state_icon", { token = "workspace", fg = "#b389a4" }, "tab"],
   [{ token = "pane", bold = true }, "terminal_title_stripped"],
 ]
 
