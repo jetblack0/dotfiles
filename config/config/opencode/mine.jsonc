@@ -1,0 +1,15 @@
+// Only the settings I changed. Nothing else writes here: opencode and herdr
+// save into cli.json, which stays out of the repo. .zshenv hands this file to
+// opencode, and it wins over cli.json.
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": { "name": "gruvbox-transparent" },
+  "keybinds": {
+    "leader": "ctrl+s",
+    // same as claude code
+    "session.line.down": "alt+j",
+    "session.line.up": "alt+k",
+    "session.verbosity.cycle": "ctrl+o",
+    "prompt.editor": "ctrl+g,<leader>e"
+  }
+}
