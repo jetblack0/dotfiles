@@ -4,7 +4,7 @@
     "categorical": ["accent", "blue", "green", "yellow", "orange", "purple"],
     "text": {
       "base": "$hue.neutral.100",
-      "muted": "$hue.neutral.300",
+      "muted": "#7daea3",
       "faint": "$hue.neutral.400",
       "action": {
         "primary": {
@@ -33,7 +33,7 @@
     },
     "background": {
       "base": "#11111100",
-      "raised": { "base": "$background.base", "high": "$hue.neutral.600", "max": "$hue.neutral.500" },
+      "raised": { "base": "$hue.neutral.700", "high": "$hue.neutral.600", "max": "$hue.neutral.500" },
       "action": {
         "primary": {
           "base": "transparent",
@@ -56,11 +56,11 @@
     "scrollbar": { "base": "$hue.neutral.500" },
     "diff": {
       "text": { "added": "#b8bb26", "removed": "#fb4934", "context": "#a89984", "hunkHeader": "#83a598" },
-      "background": { "added": "#33331f", "removed": "#3a2220", "context": "transparent" },
+      "background": { "added": "#46452b", "removed": "#512e2b", "context": "transparent" },
       "highlight": { "added": "#b8bb26", "removed": "#fb4934" },
       "lineNumber": {
         "text": "#928374",
-        "background": { "added": "#33331f", "removed": "#3a2220" }
+        "background": { "added": "#46452b", "removed": "#512e2b" }
       }
     },
     "syntax": {
