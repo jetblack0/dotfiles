@@ -141,6 +141,12 @@ else
 	unset CLAUDE_CODE_FORCE_TERMINAL_IMAGES
 fi
 
+# opencode
+# The variable holds the settings themselves, not a path. A syntax error in the
+# file drops all of them without a warning.
+[ -r "$XDG_CONFIG_HOME"/opencode/mine.jsonc ] &&
+	export OPENCODE_CLI_CONFIG_CONTENT="$(<"$XDG_CONFIG_HOME"/opencode/mine.jsonc)"
+
 
 # fzf
 # ---------------------------------------------
