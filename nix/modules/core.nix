@@ -387,6 +387,14 @@ in
         // {
           ".ssh/config".source = dotfiles + "/ssh/config";
         };
+
+      # Files claude code reads from ~/.claude and nowhere else, copied into
+      # that folder. ~/.claude itself is left alone: with the data drive it
+      # stays the link to the drive.
+      home.activation.claudeFiles = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        run mkdir -p "$HOME/.claude"
+        run cp -r --remove-destination --no-preserve=mode ${dotfiles + "/claude"}/. "$HOME/.claude/"
+      '';
     };
   };
 }
