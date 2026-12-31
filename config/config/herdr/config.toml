@@ -53,18 +53,18 @@ rows = [
   ["agent", { token = "pane", bold = true }],
 ]
 
-# the icon's shape is the state, its color is the agent
+# the workspace name is in the agent's color
 [ui.sidebar.agents.rows_by_agent]
 claude = [
-  [{ token = "state_icon", fg = "#d98a6a" }, "workspace", "tab"],
+  ["state_icon", { token = "workspace", fg = "#b8886f" }, "tab"],
   [{ token = "pane", bold = true }, "terminal_title_stripped"],
 ]
 codex = [
-  [{ token = "state_icon", fg = "#83a598" }, "workspace", "tab"],
+  ["state_icon", { token = "workspace", fg = "#80a3a2" }, "tab"],
   ["agent", { token = "pane", bold = true }],
 ]
 opencode = [
-  [{ token = "state_icon", fg = "#d3869b" }, "workspace", "tab"],
+  ["state_icon", { token = "workspace", fg = "#b389a4" }, "tab"],
   [{ token = "pane", bold = true }, "terminal_title_stripped"],
 ]
 
