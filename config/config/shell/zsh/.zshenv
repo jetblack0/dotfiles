@@ -146,6 +146,10 @@ fi
 # file drops all of them without a warning.
 [ -r "$XDG_CONFIG_HOME"/opencode/mine.jsonc ] &&
 	export OPENCODE_CLI_CONFIG_CONTENT="$(<"$XDG_CONFIG_HOME"/opencode/mine.jsonc)"
+# For settings on top of opencode.jsonc (permissions, models), once there are
+# any. This one is a path; the background service reads it when it starts.
+[ -r "$XDG_CONFIG_HOME"/opencode/mine-agent.jsonc ] &&
+	export OPENCODE_CONFIG="$XDG_CONFIG_HOME"/opencode/mine-agent.jsonc
 
 
 # fzf
