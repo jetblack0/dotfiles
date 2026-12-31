@@ -9,6 +9,7 @@
     // same as claude code
     "session.line.down": "alt+j",
     "session.line.up": "alt+k",
-    "session.verbosity.cycle": "ctrl+o"
+    "session.verbosity.cycle": "ctrl+o",
+    "prompt.editor": "ctrl+g,<leader>e"
   }
 }
