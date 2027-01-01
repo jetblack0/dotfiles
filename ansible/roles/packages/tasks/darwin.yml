@@ -80,6 +80,19 @@
         state: absent
       become: true
 
+# Not in homebrew. It updates itself through npm, so use the npmrc my shell
+# uses (.zshenv), or the two could install to different places. The extension
+# is a manual install here; then run `browse pair`, once per machine.
+- name: Install opencode's side of the browse extension
+  community.general.npm:
+    name: "@opencode/browse"
+    global: true
+    state: present
+  when: "'opencode-browse' not in packages_exclude"
+  environment:
+    NPM_CONFIG_USERCONFIG: "{{ ansible_facts['user_dir'] }}/.config/npm/npmrc"
+    PATH: "/opt/homebrew/bin:/usr/local/bin:{{ ansible_env.PATH }}"
+
 - name: Check whether zathura still runs
   ansible.builtin.command: zathura --version
   register: packages_zathura_check

@@ -172,6 +172,8 @@ packages:
   - { name: zen-browser, aur: zen-browser-bin, cask: zen }
   - { name: firefox, pacman: false, cask: firefox }
   - { name: chromium, brew: false }
+  # opencode's side of the browse extension; npm on macos (tasks/darwin.yml)
+  - { name: opencode-browse, aur: opencode-browse-bin, brew: false }
   - { name: transmission-gtk, cask: transmission }
   - { name: localsend, aur: localsend-bin, cask: localsend }
   # pkg cask: installs through the sudo rule in tasks/darwin.yml

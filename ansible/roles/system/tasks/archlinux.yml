@@ -39,6 +39,26 @@
     force: true
     follow: false
 
+# Chromium
+# ---------------------------------------------
+# Installs the agents' extensions, Claude and OpenCode Browse, from the web
+# store. Browse works only after pairing, once per machine: run `browse pair`
+# and enter the code in the extension's settings.
+- name: Ensure the chromium policy directory exists
+  become: true
+  ansible.builtin.file:
+    path: /etc/chromium/policies/managed
+    state: directory
+    mode: "0755"
+
+- name: Install the chromium policy
+  become: true
+  ansible.builtin.copy:
+    src: "{{ system_src }}/chromium/policies/managed/10-dotfiles.json"
+    dest: /etc/chromium/policies/managed/10-dotfiles.json
+    mode: "0644"
+    remote_src: true
+
 - name: Change the login shell to zsh
   become: true
   ansible.builtin.user:

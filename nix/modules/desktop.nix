@@ -361,6 +361,14 @@ in
       jack.enable = true;
     };
 
+    # chromium extensions for the agents
+    # ---------------------------------------------
+    # Claude and OpenCode Browse, installed from the web store. Browse works
+    # only after pairing, once per machine: run `browse pair` and enter the
+    # code in the extension's settings.
+    environment.etc."chromium/policies/managed/10-dotfiles.json".source =
+      ../../config/etc/chromium/policies/managed/10-dotfiles.json;
+
     # packages
     # ---------------------------------------------
     environment.systemPackages = with pkgs; [
@@ -388,6 +396,8 @@ in
           "--ip-address-space-overrides=198.18.0.0/15=public,[2001:db8::]/32=public"
         ];
       })
+      # opencode's side of the browse extension
+      (callPackage ../packages/opencode-browse.nix { })
       transmission_4-gtk
       localsend
       # work chat; huddles need the desktop app, not the web one

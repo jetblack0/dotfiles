@@ -7,14 +7,12 @@
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
-      // opens its own chrome window, separate from the everyday one. By itself
-      // it only finds google chrome, and the linux machines have chromium.
-      "chrome": {
+      // Drives the chromium already have open, with logins, through the
+      // OpenCode Browse extension. Needs pairing once per machine: run
+      // `browse pair` and enter the code in the extension's settings.
+      "browse": {
         "type": "local",
-        "command": [
-          "sh", "-c",
-          "c=$(command -v chromium); exec npx -y chrome-devtools-mcp@latest --no-usage-statistics --redact-network-headers ${c:+--executablePath=$c}"
-        ]
+        "command": ["browse", "mcp"]
       }
     }
   }
